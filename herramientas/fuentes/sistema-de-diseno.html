@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de diseño · Encuestas</title>
+  <link rel="stylesheet" href="css/fuentes.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/tokens-encuesta.css">
+  <link rel="stylesheet" href="css/encuesta.css">
+  <script src="js/tema.js"></script>
+  <style>
+    /* Estilos SOLO de esta página de documentación (no van en las encuestas) */
+    .doc { max-width: 1160px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+    .doc > section { margin-bottom: 2.75rem; }
+    .doc h2 { font-size: 1.4rem; font-weight: 700; margin: 0 0 .5rem; }
+    .doc h3 { font-size: 1.1rem; font-weight: 600; margin: 1.5rem 0 .6rem; }
+    .doc p.explica { max-width: 70ch; margin: 0 0 1rem; color: var(--texto-suave); }
+    .doc code { font-family: var(--fuente-mono); font-size: .82em; background: var(--neutro-fondo); color: var(--texto); padding: .1em .4em; border-radius: 5px; }
+    .demo { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.25rem 1.5rem; }
+    .demo + .demo { margin-top: 1rem; }
+    .demo--fila { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+    .demo-titulo code { text-transform: none; letter-spacing: 0; }
+    .demo-titulo { font-size: .8rem; font-weight: 600; color: var(--texto-suave); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 .75rem; }
+    .rejilla-2 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); }
+
+    .muestras { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); }
+    .muestra { border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; background: var(--superficie); }
+    .muestra__color { height: 64px; border-bottom: 1px solid var(--borde); }
+    .muestra__info { padding: .6rem .75rem .75rem; font-size: .85rem; }
+    .muestra__info strong { display: block; font-size: .95rem; }
+    .muestra__info span { color: var(--texto-suave); font-family: var(--fuente-mono); font-size: .78rem; }
+
+    .tipo-fila { padding: .6rem 0; border-bottom: 1px dashed var(--borde); }
+    .tipo-fila small { display: block; font-size: .75rem; color: var(--texto-suave); }
+
+    .tabla-doc { width: 100%; border-collapse: collapse; font-size: .92rem; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; }
+    .tabla-doc th, .tabla-doc td { text-align: left; padding: .65rem .85rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+    .tabla-doc thead th { background: var(--fondo); font-size: .8rem; color: var(--texto-suave); }
+    .tabla-doc tr:last-child td { border-bottom: 0; }
+    .tabla-scroll { overflow-x: auto; }
+    .codigo-doc { margin: 0; font-family: var(--fuente); font-size: .88rem; white-space: pre-wrap; color: var(--texto-suave); }
+
+    .anatomia { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
+    .anatomia ol { margin: 0; padding-left: 1.2rem; font-size: .92rem; }
+    .anatomia li { margin-bottom: .45rem; }
+    .marca-num { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--serie-4); color: #fff; font-size: .7rem; font-weight: 700; vertical-align: middle; margin-right: .2rem; }
+    @media (max-width: 760px) { .anatomia { grid-template-columns: 1fr; } }
+
+    .indice { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+    .indice a { display: inline-block; font-size: .85rem; padding: .3rem .75rem; border-radius: 999px; background: var(--superficie); border: 1px solid var(--borde); color: var(--texto); text-decoration: none; }
+    .indice a:hover { border-color: var(--marca); color: var(--marca-enlace); }
+
+    .flujo { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .9rem; }
+    .flujo span { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-chico); padding: .45rem .75rem; }
+    .flujo b { color: var(--texto-suave); font-weight: 400; }
+  </style>
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <div class="encabezado__interior">
+      <img class="logo" src="assets/img/logo-gobierno.webp" alt="Gobierno de Río Cuarto">
+      <span class="separador" aria-hidden="true"></span>
+      <div class="titulos">
+        <p class="titulos__principal">Sec. Gestión y Participación Ciudadana</p>
+        <p class="titulos__secundario">Dir. de Estadística, Control de Calidad y Procesos</p>
+      </div>
+      <div class="encabezado-acciones">
+        <button type="button" class="boton-tema" id="boton-tema" aria-label="Cambiar entre modo claro y oscuro">
+          <svg class="icono-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+          <svg class="icono-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="doc">
+
+    <!-- ===================== INTRO ===================== -->
+    <section>
+      <h1 class="titulo-xl">Sistema de diseño de las encuestas</h1>
+      <p class="explica">Los colores, la tipografía y los componentes que usan todos los formularios de recolección de datos. Es el mismo lenguaje visual que el de los <strong>tableros</strong>, así que la encuesta y la publicación de sus resultados se ven como una sola cosa. Está construido con los mismos archivos que una encuesta real (<code>css/tokens.css</code>, <code>css/encuesta.css</code>): lo que ves acá es exactamente lo que vas a obtener. La encuesta de ejemplo completa está en <code>ejemplo-clima-laboral.html</code>.</p>
+      <ul class="indice" aria-label="Secciones de esta página">
+        <li><a href="#header">Header</a></li><li><a href="#colores">Colores</a></li><li><a href="#tipografia">Tipografía</a></li><li><a href="#botones">Botones</a></li>
+        <li><a href="#avisos">Avisos</a></li><li><a href="#estructura">Estructura</a></li><li><a href="#progreso">Progreso</a></li>
+        <li><a href="#apertura">Apertura y modos</a></li><li><a href="#genero">Género</a></li><li><a href="#pregunta">Anatomía de una pregunta</a></li><li><a href="#likert">Likert</a></li><li><a href="#nps">NPS y eNPS</a></li><li><a href="#justificacion">Justificación</a></li><li><a href="#nsnc-otro">NS/NC y Otro</a></li><li><a href="#tipos">Otros tipos</a></li>
+        <li><a href="#condicionales">Condicionales</a></li><li><a href="#errores">Validación</a></li>
+        <li><a href="#navegacion">Navegación</a></li><li><a href="#final">Pantalla final</a></li>
+        <li><a href="#datos">Datos y nombres</a></li><li><a href="#footer">Footer</a></li><li><a href="#accesibilidad">Accesibilidad</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Modo claro / oscuro</h2>
+      <p class="explica">Todas las encuestas tienen los dos temas ya resueltos: siguen el modo del sistema operativo de quien responde, y además tienen el botón del header para elegirlo a mano (queda guardado en ese navegador). Probalo ahora con el botón de esta página. No hay que declarar nada por encuesta: viene resuelto en <code>css/tokens.css</code> y <code>js/tema.js</code>, los mismos archivos de los tableros (la elección se comparte con ellos en el mismo navegador).</p>
+    </section>
+
+    <section id="header">
+      <h2>Header</h2>
+      <p class="explica">El mismo header que el portal <a href="https://datosabiertos.datosriocuarto.gob.ar/">Datos Río Cuarto</a>, de punta a punta, <strong>sin el botón de iniciar sesión</strong>: escudo del Gobierno (<code>assets/img/logo-gobierno.webp</code>), separador, nombre de la Secretaría y de la Dirección, y el botón de modo claro/oscuro pegado al borde derecho (luna en claro, sol en oscuro). Fondo <code>--marca</code>, texto <code>--marca-texto</code>. El nombre de la Secretaría va en 1.17rem / 700 porque es el mínimo que cuenta como "texto grande" para el contraste del blanco sobre el celeste: no lo achiques. En celular se reducen el escudo y los espacios. Es el que ves arriba de esta página.</p>
+      <div class="demo" style="padding:0;overflow:hidden">
+        <div class="encabezado" style="padding:14px 24px">
+          <div class="encabezado__interior">
+            <img class="logo" src="assets/img/logo-gobierno.webp" alt="">
+            <span class="separador" aria-hidden="true"></span>
+            <div class="titulos">
+              <p class="titulos__principal">Sec. Gestión y Participación Ciudadana</p>
+              <p class="titulos__secundario">Dir. de Estadística, Control de Calidad y Procesos</p>
+            </div>
+            <div class="encabezado-acciones"><span class="boton-tema" aria-hidden="true"><svg class="icono-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COLORES ===================== -->
+    <section id="colores">
+      <h2>Colores</h2>
+      <p class="explica"><code>css/tokens.css</code> es <strong>el mismo archivo que el de los tableros</strong> (no se toca acá: si cambia allá, se copia). Lo que suman las encuestas — los fondos suaves de estado, el foco — está en <code>css/tokens-encuesta.css</code> y se calcula a partir de aquellos, así que se adapta solo al modo oscuro. Los valores de abajo se leen en vivo del CSS, así que al pasar a modo oscuro muestran los del tema activo.</p>
+
+      <h3>Marca y superficies</h3>
+      <div class="muestras" data-muestras="marca:Marca (fondos)|marca-enlace:Marca (como texto)|fondo:Fondo|superficie:Superficie|borde:Borde|texto:Texto|texto-suave:Texto suave"></div>
+
+      <h3>Estados</h3>
+      <p class="explica">En una encuesta, <code>--grave</code> marca errores de validación y los detractores del NPS, <code>--ok</code> la confirmación de envío y los promotores, y <code>--alerta</code> el borrador recuperado, los neutros y las justificaciones obligatorias. Cada uno tiene su fondo suave para los avisos.</p>
+      <div class="muestras" data-muestras="ok:OK|ok-fondo:OK · fondo|alerta:Alerta|alerta-fondo:Alerta · fondo|grave:Grave|grave-fondo:Grave · fondo|info-fondo:Info · fondo"></div>
+
+      <h3>Colores complementarios</h3>
+      <p class="explica">En las encuestas casi no se usan: quedan reservados para los gráficos del tablero donde se publican los resultados. Si una encuesta necesita distinguir categorías (por ejemplo, íconos de temas), usalos siempre en orden: <code>--serie-1</code>, después <code>--serie-2</code>, etc.</p>
+      <div class="muestras" data-muestras="serie-1:Serie 1|serie-2:Serie 2|serie-3:Serie 3|serie-4:Serie 4|serie-5:Serie 5|serie-6:Serie 6|serie-7:Serie 7|serie-8:Serie 8"></div>
+    </section>
+
+    <!-- ===================== TIPOGRAFÍA ===================== -->
+    <section id="tipografia">
+      <h2>Tipografía</h2>
+      <p class="explica"><strong>Google Sans</strong>, la tipografía de la Dirección de Estadística, en <strong>todo</strong>: títulos, textos, botones, campos, opciones, códigos de variable y ejemplos (no hay monoespaciada). Es un solo archivo variable guardado en el repo (<code>assets/fonts/google-sans-latin-variable.woff2</code>, declarado en <code>css/fuentes.css</code>), que cubre los pesos 400 a 700: no se carga de internet. Si no llegara a cargar, el navegador sigue con la del sistema. Los controles de formulario no heredan la fuente solos, por eso <code>encuesta.css</code> se la asigna explícitamente.</p>
+      <div class="demo demo--fila" style="gap:2rem;margin-bottom:1rem">
+        <span style="font-size:1.6rem;font-weight:400">Aa 400</span>
+        <span style="font-size:1.6rem;font-weight:500">Aa 500</span>
+        <span style="font-size:1.6rem;font-weight:600">Aa 600</span>
+        <span style="font-size:1.6rem;font-weight:700">Aa 700</span>
+        <span class="texto-suave" style="font-size:1.05rem">ÁÉÍÓÚ áéíóú Ññ Üü ¿? ¡! 0123456789 · 1.234.567</span>
+      </div>
+      <p class="explica">Mismas clases de tamaño que los tableros, con su uso habitual en un formulario:</p>
+      <div class="demo">
+        <div class="tipo-fila"><p class="titulo-xl" style="margin:0">Título XL</p><small>.titulo-xl · 2rem / 700 — nombre de la encuesta (h1)</small></div>
+        <div class="tipo-fila"><p class="titulo-l" style="margin:0">Título L</p><small>.titulo-l · 1.5rem / 700 — nombre de cada sección (h2)</small></div>
+        <div class="tipo-fila"><p class="titulo-m" style="margin:0">Título M</p><small>.titulo-m · 1.1rem / 600</small></div>
+        <div class="tipo-fila"><p class="pregunta__enunciado" style="margin:0">¿Enunciado de la pregunta?</p><small>.pregunta__enunciado · 1.05rem / 600 — equivale a .titulo-s</small></div>
+        <div class="tipo-fila"><p class="texto" style="margin:0">Texto de párrafo normal. Opciones de respuesta y campos.</p><small>.texto · 1rem</small></div>
+        <div class="tipo-fila"><p class="texto-suave" style="margin:0">Texto suave, para la ayuda de una pregunta.</p><small>.texto-suave / .pregunta__ayuda</small></div>
+        <div class="tipo-fila"><p class="texto-chico" style="margin:0">Texto chico, para el pie y la privacidad.</p><small>.texto-chico</small></div>
+        <div class="tipo-fila" style="border:0"><p style="margin:0"><span class="pregunta__numero">8</span> <span class="pregunta__meta" style="margin-left:.5rem">Selección única · obligatoria</span></p><small>.pregunta__numero 0.85rem / 700 · .pregunta__meta 0.875rem — número de pregunta y línea de tipo</small></div>
+      </div>
+    </section>
+
+    <!-- ===================== BOTONES ===================== -->
+    <section id="botones">
+      <h2>Botones</h2>
+      <p class="explica">Clase base <code>.boton</code> + una variante. En una encuesta hay <strong>un solo primario a la vista</strong>: "Siguiente" o "Enviar respuestas". "Anterior" es secundario; las acciones menores ("Empezar de nuevo") son sutiles. Todos miden <code>--alto-control</code> (44 px), el tamaño mínimo táctil.</p>
+      <div class="demo demo--fila">
+        <button class="boton boton--primario" type="button">Primario</button>
+        <button class="boton boton--secundario" type="button">Secundario</button>
+        <button class="boton boton--sutil" type="button">Sutil</button>
+        <button class="boton boton--peligro" type="button">Peligro</button>
+        <button class="boton boton--primario" type="button" disabled>Deshabilitado</button>
+      </div>
+      <div class="demo demo--fila">
+        <button class="boton boton--primario boton--chico" type="button">Chico</button>
+        <button class="boton boton--primario" type="button">Normal</button>
+        <button class="boton boton--primario boton--grande" type="button">Grande</button>
+        <span class="texto-suave texto-chico">.boton--chico · (normal) · .boton--grande — el grande sirve para "Comenzar" en una portada</span>
+      </div>
+
+      <h3>Etiquetas de estado</h3>
+      <p class="explica">Para listados de encuestas o el estado de un relevamiento: <code>.etiqueta</code> + <code>--ok</code>, <code>--alerta</code> o <code>--grave</code>.</p>
+      <div class="demo demo--fila">
+        <span class="etiqueta etiqueta--ok">Abierta</span>
+        <span class="etiqueta etiqueta--alerta">Cierra pronto</span>
+        <span class="etiqueta etiqueta--grave">Cerrada</span>
+        <span class="etiqueta">Borrador</span>
+      </div>
+
+      <h3>Datos de la encuesta</h3>
+      <p class="explica">Debajo del título: <code>ul.meta</code> con duración estimada, cantidad de preguntas y si es anónima. Bajan el abandono porque la persona sabe a qué se compromete.</p>
+      <div class="demo">
+        <ul class="meta" style="margin:0">
+          <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m15.3 16.7l1.4-1.4l-3.7-3.7V7h-2v5.4zM12 22q-2.07 0-3.9-.79t-3.17-2.14T2.79 15.9T2 12t.79-3.9t2.14-3.17T8.1 2.79T12 2t3.9.79t3.17 2.14t2.14 3.17T22 12t-.79 3.9t-2.14 3.17t-3.17 2.14T12 22"/></svg>5 minutos</li>
+          <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 21V3h18v18zm2-2h14V5H5zm2-2h7v-2H7zm0-4h10v-2H7zm0-4h10V7H7z"/></svg>12 preguntas</li>
+          <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 22q-.82 0-1.41-.59T4 20V10q0-.82.59-1.41T6 8h1V6q0-2.07 1.46-3.54T12 1t3.54 1.46T17 6v2h1q.83 0 1.41.59T20 10v10q0 .83-.59 1.41T18 22zm3-14h6V6q0-1.25-.87-2.12T12 3t-2.12.88T9 6z"/></svg>Anónima</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== AVISOS ===================== -->
+    <section id="avisos">
+      <h2>Avisos</h2>
+      <p class="explica">Mensaje destacado: <code>.aviso</code> + <code>--info</code>, <code>--ok</code>, <code>--alerta</code> o <code>--grave</code>. Igual que en los tableros: el color va en el borde y el fondo, el texto queda en el neutro y cada variante lleva su ícono. En las encuestas cada uno tiene un uso fijo:</p>
+      <div class="aviso aviso--info" role="note">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 17h2v-6h-2zm1-8q.43 0 .71-.29T13 8t-.29-.71T12 7t-.71.29T11 8t.29.71T12 9m0 13q-2.07 0-3.9-.79t-3.17-2.14T2.79 15.9T2 12t.79-3.9t2.14-3.17T8.1 2.79T12 2t3.9.79t3.17 2.14t2.14 3.17T22 12t-.79 3.9t-2.14 3.17t-3.17 2.14T12 22"/></svg>
+        <div><p class="aviso__titulo">Información · privacidad</p><p>Al inicio de toda encuesta: para qué se usan los datos y la ley que los protege. <code>role="note"</code></p></div>
+      </div>
+      <div class="aviso aviso--ok" role="status">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m10.6 16.6l7.05-7.05l-1.4-1.4l-5.65 5.65l-2.85-2.85l-1.4 1.4zM12 22q-2.07 0-3.9-.79t-3.17-2.14T2.79 15.9T2 12t.79-3.9t2.14-3.17T8.1 2.79T12 2t3.9.79t3.17 2.14t2.14 3.17T22 12t-.79 3.9t-2.14 3.17t-3.17 2.14T12 22"/></svg>
+        <div><p class="aviso__titulo">Todo en orden · envío</p><p>Confirmación de que las respuestas llegaron, cuando no se usa la pantalla final completa. <code>role="status"</code></p></div>
+      </div>
+      <div class="aviso aviso--alerta" role="status">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1 21L12 2l11 19zm11-3q.43 0 .71-.29T13 17t-.29-.71T12 16t-.71.29T11 17t.29.71T12 18m-1-3h2v-5h-2z"/></svg>
+        <div><p class="aviso__titulo">Atención · borrador</p><p>"Retomamos donde dejaste": aparece si hay respuestas guardadas en el dispositivo. <code>role="status"</code></p></div>
+      </div>
+      <div class="aviso aviso--grave" role="alert">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 17q.43 0 .71-.29T13 16t-.29-.71T12 15t-.71.29T11 16t.29.71T12 17m-1-4h2V7h-2zm1 9q-2.07 0-3.9-.79t-3.17-2.14T2.79 15.9T2 12t.79-3.9t2.14-3.17T8.1 2.79T12 2t3.9.79t3.17 2.14t2.14 3.17T22 12t-.79 3.9t-2.14 3.17t-3.17 2.14T12 22"/></svg>
+        <div><p class="aviso__titulo">Error · envío fallido</p><p>No se pudieron enviar las respuestas; siguen guardadas en el dispositivo. <code>role="alert"</code></p></div>
+      </div>
+    </section>
+
+    <!-- ===================== ESTRUCTURA ===================== -->
+    <section id="estructura">
+      <h2>Estructura de una encuesta</h2>
+      <p class="explica">Siempre el mismo orden, de arriba hacia abajo. El header y el pie son los de los tableros; el ancho de lectura es de 820 px (más angosto que un tablero, porque se lee una pregunta por vez).</p>
+      <div class="demo flujo">
+        <span>Header (escudo + Secretaría)</span><b>→</b><span>Título, subtítulo y botón de modo</span><b>→</b><span>Paneles de apertura <code>[data-portada]</code></span><b>→</b><span>Pregunta 1: género</span><b>→</b><span>Progreso</span><b>→</b><span><code>form.encuesta</code> con sus <code>.seccion</code></span><b>→</b><span>Navegación</span><b>→</b><span>Pantalla final</span><b>→</b><span>Footer (escudos + Elaboración y Fuente)</span>
+      </div>
+      <h3>Sección</h3>
+      <p class="explica"><code>section.seccion</code> es una página de la encuesta: tarjeta blanca con borde, un rótulo (<code>.seccion__numero</code>), un título <code>h2</code> y una bajada opcional. Se muestra una sección por vez. Agrupá entre 3 y 6 preguntas por sección, por tema.</p>
+      <div class="seccion" style="margin:0">
+        <div class="seccion__encabezado">
+          <span class="seccion__numero">Sección 2</span>
+          <h3 class="titulo-l" style="margin:0">Tu trámite</h3>
+          <p>Pensá en el último trámite que hiciste.</p>
+        </div>
+        <p class="texto-suave texto-chico" style="margin:1rem 0 0">…preguntas…</p>
+      </div>
+    </section>
+
+    <!-- ===================== APERTURA ===================== -->
+    <section id="apertura">
+      <h2>Paneles de apertura</h2>
+      <p class="explica">Bajo el título y el subtítulo (organismo) van, en este orden: los <code>.chip</code> con el código del formulario del SGC y el tipo de anonimato, el botón <code>.boton-protocolo</code> que abre el modal del protocolo y el aviso <strong>Propósito</strong>. Todo va dentro de <code>&lt;div class="portada" data-portada&gt;</code>: <strong>solo se ve al abrir la encuesta</strong> (en la primera sección del modo paso a paso, o arriba de todo en el formulario completo). Al avanzar se oculta para no repetirlo en cada bloque.</p>
+      <div class="demo">
+        <div class="encuesta-titulo">
+          <div>
+            <p class="titulo-xl">Encuesta de Clima Laboral 2026</p>
+            <p class="encuesta-subtitulo">Subsecretaría de Servicios Públicos · Gobierno de Río Cuarto</p>
+          </div>
+          <button type="button" class="boton boton--secundario boton-modo">
+            <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="5" width="10" height="14" rx="1.5"/><path d="M3 7v10M21 7v10"/></svg>
+            Modo paso a paso
+          </button>
+        </div>
+        <div class="portada">
+          <ul class="chips">
+            <li class="chip"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Código: FO-SGC-05-IDI.11</li>
+            <li class="chip"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10c-4-1.5-7-5.5-7-10V6z"/><path d="m9 12l2 2l4-4"/></svg>Anónima y confidencial (k-anonimato n ≥ 5)</li>
+            <li><button type="button" class="boton boton--sutil boton-protocolo" data-abrir-modal="protocolo-demo"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10c-4-1.5-7-5.5-7-10V6z"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg>Ver protocolo técnico de anonimato</button></li>
+            <li class="chip chip--norma"><span class="chip__punto" aria-hidden="true"></span>Sistema de Gestión de Calidad · <button type="button" class="enlace-norma" data-abrir-modal="decreto-1681">Decreto N° 1681/2023</button></li>
+          </ul>
+          <div class="aviso aviso--info" role="note" style="margin:0">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 17h2v-6h-2zm1-8q.43 0 .71-.29T13 8t-.29-.71T12 7t-.71.29T11 8t.29.71T12 9m0 13q-2.07 0-3.9-.79t-3.17-2.14T2.79 15.9T2 12t.79-3.9t2.14-3.17T8.1 2.79T12 2t3.9.79t3.17 2.14t2.14 3.17T22 12t-.79 3.9t-2.14 3.17t-3.17 2.14T12 22"/></svg>
+            <div>
+              <p class="aviso__titulo">Propósito</p>
+              <p>Esta encuesta forma parte del Sistema de Gestión de Calidad y Procesos. Su objetivo es conocer cómo percibís tu lugar de trabajo, para identificar fortalezas y oportunidades de mejora.</p>
+              <ul>
+                <li><strong>Es anónima y confidencial.</strong></li>
+                <li><strong>Tu participación es voluntaria</strong>, pero muy importante para que los resultados reflejen la realidad del área.</li>
+                <li><strong>La información será usada solo con fines de diagnóstico y mejora.</strong></li>
+              </ul>
+              <p><strong>Tu aporte es muy valioso. ¡Gracias por participar!</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Modal del protocolo</h3>
+      <p class="explica">Un <code>&lt;dialog class="modal"&gt;</code> nativo: se abre con cualquier botón <code>data-abrir-modal="id"</code> y se cierra con la cruz, con "Entendido" (<code>data-cerrar-modal</code>), con Esc o haciendo clic afuera. El foco queda dentro mientras está abierto. Probalo con el botón de arriba.</p>
+      <dialog class="modal" id="protocolo-demo" aria-labelledby="protocolo-demo-titulo">
+        <div class="modal__interior">
+          <div class="modal__cabecera">
+            <h2 class="modal__titulo" id="protocolo-demo-titulo"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10c-4-1.5-7-5.5-7-10V6z"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg>Protocolo de Anonimato Técnico y Estadístico</h2>
+            <button type="button" class="modal__cerrar" data-cerrar-modal aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <p>En cumplimiento del diseño metodológico de la <strong>Dirección General de Estadísticas, Control de Calidad y Procesos</strong>, este instrumento aplica cinco salvaguardas técnicas:</p>
+          <ul>
+            <li><strong>Sin datos identificatorios:</strong> no se solicita nombre, DNI, legajo ni correo electrónico.</li>
+            <li><strong>Sin registro de IP ni metadatos:</strong> el repositorio descarta direcciones IP y huellas del navegador.</li>
+            <li><strong>Sello temporal redondeado a la hora:</strong> la marca de tiempo se trunca a la hora en punto (<code>HH:00:00</code>) para evitar la trazabilidad por minuto exacto.</li>
+            <li><strong>Regla de los 5 casos (<em>k</em>-anonimato <em>n</em> ≥ 5):</strong> ningún cruce por área, modalidad o antigüedad se publica si cuenta con menos de 5 respuestas.</li>
+            <li><strong>Sanitización automática de texto libre:</strong> cualquier número de documento o correo ingresado accidentalmente en los comentarios abiertos se enmascara antes de guardarse.</li>
+          </ul>
+          <div class="modal__pie"><button type="button" class="boton boton--primario" data-cerrar-modal>Entendido</button></div>
+        </div>
+      </dialog>
+      <div class="tabla-scroll">
+        <table class="tabla-doc">
+          <thead><tr><th>Salvaguarda</th><th>Dónde se cumple</th></tr></thead>
+          <tbody>
+            <tr><td>Sello temporal redondeado a la hora</td><td><code>js/encuesta.js</code>: el campo <code>fecha</code> se envía como <code>2026-11-19T14:00:00.000Z</code>.</td></tr>
+            <tr><td>Sanitización de texto libre</td><td><code>js/encuesta.js</code>, antes de enviar: correos → <code>[correo omitido]</code>, DNI y CUIL → <code>[documento omitido]</code>.</td></tr>
+            <tr><td>Sin datos identificatorios</td><td>Al armar la encuesta: no preguntes nombre, DNI, legajo ni correo.</td></tr>
+            <tr><td>Sin IP ni metadatos</td><td>En el servidor que recibe el <code>data-endpoint</code>: no guardar IP ni <em>user-agent</em>.</td></tr>
+            <tr><td>Regla de los 5 casos</td><td>En el tablero que publica los resultados.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Norma de calidad (decreto)</h3>
+      <p class="explica">El chip verde <code>.chip.chip--norma</code>, como el "Catálogo verificado · Ord. N° 162/2025" del portal, indica la norma que respalda la encuesta. El número es un botón que abre el modal <code>.modal--norma</code> con el <strong>texto legal completo transcrito</strong> en Google Sans: el escudo original de la ciudad arriba, Visto, Considerando, artículos, firmas y Anexo Único. La cabecera y el pie quedan fijos mientras se lee. Probalo con el chip de arriba.</p>
+      <p class="explica">Al pie de los artículos van las <strong>firmas digitalizadas</strong> (<code>assets/img/firma-antonetti.png</code> y <code>assets/img/firma-llamosas.png</code>, trazo azul oscuro sobre fondo transparente), cada una sobre el nombre y el cargo de su firmante. En modo oscuro se aclaran con <code>--filtro-escudo</code> para que se vean sobre el fondo. En la encuesta, el pie del modal enlaza además al PDF original (<code>assets/docs/decreto-1681-2023.pdf</code>).</p>
+
+      <h3>Modo paso a paso / formulario completo</h3>
+      <p class="explica">Un solo botón <code>.boton-modo</code> (<code>data-accion="modo"</code>) junto al título alterna entre los dos modos. Muestra el modo al que lleva: <strong>"Ver formulario completo"</strong> mientras se responde bloque por bloque y <strong>"Modo paso a paso"</strong> mientras se ve todo. La elección queda guardada en el navegador.</p>
+      <div class="rejilla-2">
+        <div class="demo">
+          <p class="demo-titulo">Paso a paso (predeterminado)</p>
+          <button type="button" class="boton boton--secundario boton-modo"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/></svg>Ver formulario completo</button>
+          <p class="texto-chico texto-suave" style="margin:.75rem 0 0">Una sección por vez, con "Anterior" y "Siguiente". Se valida cada bloque antes de avanzar. El progreso dice "Sección 2 de 4".</p>
+        </div>
+        <div class="demo">
+          <p class="demo-titulo">Formulario completo</p>
+          <button type="button" class="boton boton--secundario boton-modo"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="5" width="10" height="14" rx="1.5"/><path d="M3 7v10M21 7v10"/></svg>Modo paso a paso</button>
+          <p class="texto-chico texto-suave" style="margin:.75rem 0 0">Todas las secciones de principio a fin, con un solo "Enviar respuestas". Se valida todo al enviar y el foco va al primer error. El progreso dice "9 de 13 preguntas respondidas".</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROGRESO ===================== -->
+    <section id="progreso">
+      <h2>Progreso</h2>
+      <p class="explica"><code>.progreso</code> queda fijo arriba al hacer scroll. Indica la sección actual y el porcentaje; el JS lo actualiza solo y descuenta las secciones salteadas por condicionales. Tiene <code>role="progressbar"</code> con <code>aria-valuenow</code>.</p>
+      <div class="demo">
+        <div class="progreso" style="position:static;padding:0;margin:0;background:none">
+          <div class="progreso__info"><strong>Sección 3 de 4</strong><span>50% completado</span></div>
+          <div class="progreso__barra" role="progressbar" aria-label="Ejemplo de avance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div class="progreso__relleno" style="width:50%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GÉNERO ===================== -->
+    <section id="genero">
+      <h2>Pregunta de género (obligatoria y primera)</h2>
+      <p class="explica"><strong>Todas las encuestas empiezan con esta pregunta</strong>, con el mismo enunciado, las mismas opciones y los mismos códigos, para poder cruzar los resultados entre relevamientos. No hace falta escribirla: <code>js/encuesta.js</code> la agrega sola al comienzo de la primera sección de cada <code>form.encuesta</code>, como pregunta 1, de selección única y obligatoria. Si alguien la escribe a mano con <code>data-genero</code> en otro lugar, el script la mueve al primer lugar. Al elegir <strong>«Otra identidad»</strong> se despliegan, de forma optativa, las categorías del Censo 2022. Probalo:</p>
+      <div class="demo">
+        <div data-insertar-genero></div>
+      </div>
+      <div class="tabla-scroll" style="margin-top:1rem">
+        <table class="tabla-doc">
+          <thead><tr><th>Opción</th><th>Valor en <code>p00_genero</code></th><th>Si elige «Otra identidad»: <code>p00_genero_detalle</code> (optativa)</th></tr></thead>
+          <tbody>
+            <tr><td>Mujer</td><td><code>mujer</code></td><td rowspan="4">
+              Mujer trans / travesti → <code>mujer_trans_travesti</code><br>
+              Varón trans / masculinidad trans → <code>varon_trans</code><br>
+              No binario → <code>no_binario</code><br>
+              Otra identidad / ninguna de las anteriores → <code>otra_ninguna</code></td></tr>
+            <tr><td>Varón</td><td><code>varon</code></td></tr>
+            <tr><td>Otra identidad</td><td><code>otra_identidad</code></td></tr>
+            <tr><td>Prefiero no responder</td><td><code>ns_nc</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="explica" style="margin-top:.75rem">Es la única pregunta sin los NS/NC y «Otro» automáticos: «Prefiero no responder» cumple el papel de NS/NC (y se guarda como <code>ns_nc</code>), y «Otra identidad», el de «Otro». Al publicar, las categorías de <code>p00_genero_detalle</code> suelen tener pocos casos: aplicá la <strong>regla de los 5</strong> antes de mostrarlas por separado.</p>
+    </section>
+
+    <!-- ===================== ANATOMÍA ===================== -->
+    <section id="pregunta">
+      <h2>Anatomía de una pregunta</h2>
+      <p class="explica">Toda pregunta es un contenedor <code>.pregunta</code>: un <code>&lt;fieldset&gt;</code> con <code>&lt;legend&gt;</code> si tiene opciones, o un <code>&lt;div&gt;</code> con <code>&lt;label for&gt;</code> si es un solo campo. Nunca uses solo <code>placeholder</code> como enunciado. <strong>En el HTML va solo el enunciado y las opciones propias</strong>: <code>js/encuesta.js</code> agrega el número, el asterisco, la línea de tipo, NS/NC y «Otro».</p>
+      <div class="anatomia">
+        <div class="demo">
+          <fieldset class="pregunta pregunta--numerada" style="padding:0" data-requerida>
+            <legend><span class="pregunta__numero">2</span><span class="pregunta__texto">¿Cuánto tiempo hace que trabajás en el área?<span class="requerido" aria-hidden="true"> *</span></span></legend>
+            <p class="pregunta__meta">Selección única · obligatoria</p>
+            <div class="opciones opciones--2col">
+              <label class="opcion"><input type="radio" name="a2" value="menos_1"> Menos de 1 año</label>
+              <label class="opcion"><input type="radio" name="a2" value="1_5" checked> De 1 a 5 años</label>
+            </div>
+          </fieldset>
+        </div>
+        <ol>
+          <li><strong>Número</strong>: <code>.pregunta__numero</code>, en orden en todo el formulario. Las justificaciones llevan el de su pregunta + ".1" (4.1).</li>
+          <li><strong>Enunciado</strong>: pregunta directa, en segunda persona (vos). Una idea por pregunta.</li>
+          <li><strong>Asterisco</strong>: aparece solo con <code>data-requerida</code>.</li>
+          <li><strong>Línea de tipo</strong>: <code>.pregunta__meta</code>, por ejemplo "Selección única · obligatoria" o "Escala de recomendación (eNPS) · opcional". Le anticipa a la persona qué tiene que hacer.</li>
+          <li><strong>Ayuda</strong> (opcional): <code>.pregunta__ayuda</code>, para el formato esperado o "podés marcar hasta 2".</li>
+          <li><strong>Respuestas</strong>, y al final <strong>NS/NC</strong> y <strong>Otro</strong> (ver abajo).</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== ESCALAS ===================== -->
+    <section id="likert">
+      <h2>Escala Likert</h2>
+      <p class="explica">Cinco tarjetas <strong>sin números</strong>, de la más favorable a la menos favorable. Cada una tiene una cara y un color, que va del verde (<code>--ok</code>) al rojo (<code>--grave</code>), pasando por <code>--serie-3</code>, <code>--serie-6</code> y <code>--serie-2</code>. Al elegir una, el color pasa al borde y al fondo, y el texto queda neutro. Antes de la primera pregunta de cada escala aparece sola una <strong>leyenda</strong> <code>.aviso--escala</code>. En celular las opciones se apilan.</p>
+      <div class="demo">
+<pre class="codigo-doc">&lt;fieldset class="pregunta" data-tipo="likert" data-escala="conformidad"
+          data-nombre="p04_ambiente" data-requerida&gt;
+  &lt;legend&gt;En general, ¿cómo te sentís con el ambiente laboral?&lt;/legend&gt;
+&lt;/fieldset&gt;</pre>
+      </div>
+      <div class="demo">
+        <fieldset class="pregunta" data-tipo="likert" data-escala="conformidad" data-nombre="d_likert" data-requerida style="padding:0">
+          <legend><span class="pregunta__numero">8</span>En general, ¿cómo te sentís con el ambiente laboral?</legend>
+        </fieldset>
+      </div>
+      <p class="explica" style="margin-top:1rem">Elegí "Poco conforme" o "Nada conforme" en el ejemplo: aparece la <strong>justificación obligatoria</strong>.</p>
+      <div class="tabla-scroll">
+        <table class="tabla-doc">
+          <thead><tr><th><code>data-escala</code></th><th>Opciones (valor 5 → 1)</th></tr></thead>
+          <tbody>
+            <tr><td><code>conformidad</code> (predeterminada)</td><td>Muy conforme · Conforme · Ni conforme ni disconforme · Poco conforme · Nada conforme</td></tr>
+            <tr><td><code>acuerdo</code></td><td>Muy de acuerdo · De acuerdo · Ni de acuerdo ni en desacuerdo · En desacuerdo · Muy en desacuerdo</td></tr>
+            <tr><td><code>satisfaccion</code></td><td>Muy satisfecho/a · Satisfecho/a · Ni satisfecho/a ni insatisfecho/a · Insatisfecho/a · Muy insatisfecho/a</td></tr>
+            <tr><td><code>calidad</code></td><td>Muy buena · Buena · Regular · Mala · Muy mala</td></tr>
+            <tr><td><code>frecuencia</code></td><td>Siempre · Casi siempre · A veces · Casi nunca · Nunca</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="explica" style="margin-top:.75rem">Los valores que se guardan son 5 (más favorable) a 1 (menos favorable). Piden justificación el 2 y el 1. Si la pregunta está formulada al revés (por ejemplo "¿Con qué frecuencia sentís estrés?"), indicalo con <code>data-desfavorables="5|4"</code>.</p>
+    </section>
+
+    <section id="nps">
+      <h2>NPS y eNPS</h2>
+      <p class="explica">Escala de recomendación de 0 a 10, con color por grupo: <strong>detractores</strong> (0 a 6, <code>--grave</code>), <strong>neutros</strong> (7 y 8, <code>--alerta</code>) y <strong>promotores</strong> (9 y 10, <code>--ok</code>). Cada botón lleva una franja de su color y, al elegirlo, se pinta el borde y el fondo. La leyenda explica los tres grupos. Un detractor tiene que justificar su respuesta. Con <code>data-desde="1"</code> la escala va de 1 a 10.</p>
+      <div class="rejilla-2">
+        <div class="demo">
+          <p class="demo-titulo">NPS · satisfacción ciudadana · <code>data-tipo="nps"</code></p>
+          <fieldset class="pregunta" data-tipo="nps" data-nombre="d_nps" data-requerida style="padding:0">
+            <legend><span class="pregunta__numero">10</span>¿Qué tan probable es que recomiendes hacer este trámite en línea a alguien conocido?</legend>
+          </fieldset>
+        </div>
+        <div class="demo">
+          <p class="demo-titulo">eNPS · clima laboral · <code>data-tipo="enps"</code></p>
+          <fieldset class="pregunta" data-tipo="enps" data-nombre="d_enps" data-requerida style="padding:0">
+            <legend><span class="pregunta__numero">27</span>¿Recomendarías trabajar en tu área a alguien conocido?</legend>
+          </fieldset>
+        </div>
+      </div>
+      <p class="explica" style="margin-top:1rem">Cálculo en el tablero: <strong>NPS = % promotores − % detractores</strong>, de −100 a +100. Las respuestas NS/NC y «Otro» quedan fuera de la base.</p>
+    </section>
+
+    <section id="justificacion">
+      <h2>Justificación obligatoria</h2>
+      <p class="explica">Si la respuesta es desfavorable (Likert 2 o 1, o un detractor en NPS o eNPS), aparece debajo una pregunta abierta <code>.pregunta--justificacion</code>, obligatoria, con fondo de <code>--alerta</code> y el número de su pregunta + ".1". Se guarda como <code>&lt;nombre&gt;_porque</code>. Si la persona cambia a una respuesta favorable, la justificación se oculta y no se envía. El enunciado viene definido por la escala; para cambiarlo, usá <code>data-justificacion="…"</code>. La justificación no lleva NS/NC, porque si no dejaría de ser obligatoria.</p>
+    </section>
+
+    <!-- ===================== NS/NC Y OTRO ===================== -->
+    <section id="nsnc-otro">
+      <h2>NS/NC y «Otro» en todas las preguntas</h2>
+      <p class="explica">El script agrega a <strong>todas</strong> las preguntas la opción <strong>NS/NC</strong> (valor <code>ns_nc</code>, con borde punteado para distinguirla) y <strong>«Otro»</strong>, que al marcarse despliega un campo para aclarar a qué se refiere (<code>&lt;nombre&gt;_otro</code>, obligatorio si se elige «Otro»). Si ya las escribiste en el HTML, no se duplican. La única excepción es la <a href="#genero">pregunta de género</a>, que tiene sus propias opciones equivalentes. Para no agregarlas, existe <code>data-sin-extras</code>, pero usalo con criterio.</p>
+      <div class="tabla-scroll">
+        <table class="tabla-doc">
+          <thead><tr><th>Tipo de pregunta</th><th>NS/NC</th><th>«Otro»</th></tr></thead>
+          <tbody>
+            <tr><td>Selección única / múltiple</td><td>Opción más. En la múltiple <strong>excluye</strong> a las demás.</td><td>Opción con campo desplegable</td></tr>
+            <tr><td>Lista desplegable</td><td>Opción de la lista</td><td>Opción de la lista + campo "¿Cuál?"</td></tr>
+            <tr><td>Likert, NPS, eNPS</td><td>Debajo de la escala</td><td>Debajo de la escala, con campo desplegable</td></tr>
+            <tr><td>Matriz</td><td>Última columna</td><td>Última fila: "Otro (especificá)" + su calificación</td></tr>
+            <tr><td>Abiertas (texto, número, fecha)</td><td>Casilla que deshabilita el campo</td><td>No aplica: ya es una respuesta libre</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== TIPOS ===================== -->
+    <section id="tipos">
+      <h2>Otros tipos de pregunta</h2>
+      <p class="explica">Elegí siempre el tipo más cerrado posible: las respuestas cerradas son las que después se grafican en el tablero sin recodificar. Así se ven ya completadas por el script:</p>
+
+      <div class="rejilla-2">
+        <div class="demo">
+          <p class="demo-titulo">Selección única · <code>.opciones</code> + radio</p>
+          <fieldset class="pregunta" style="padding:0" data-requerida>
+            <legend>¿Cuál es tu modalidad de trabajo?</legend>
+            <div class="opciones opciones--2col">
+              <label class="opcion"><input type="radio" name="t3" value="calle"> En calle / territorio</label>
+              <label class="opcion"><input type="radio" name="t3" value="oficina"> En oficina</label>
+              <label class="opcion"><input type="radio" name="t3" value="mixta"> Mixta</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="demo">
+          <p class="demo-titulo">Selección múltiple · checkbox · <code>data-max</code></p>
+          <fieldset class="pregunta" style="padding:0" data-max="2">
+            <legend>¿Por qué medios te enterás de las novedades?</legend>
+            <p class="pregunta__ayuda">Podés marcar hasta 2.</p>
+            <div class="opciones opciones--2col">
+              <label class="opcion"><input type="checkbox" name="t4" value="reunion"> Reuniones</label>
+              <label class="opcion"><input type="checkbox" name="t4" value="whatsapp"> WhatsApp</label>
+              <label class="opcion"><input type="checkbox" name="t4" value="correo"> Correo</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="demo">
+          <p class="demo-titulo">Lista desplegable · <code>select.campo</code></p>
+          <div class="pregunta" style="padding:0">
+            <label class="pregunta__enunciado" for="t2">¿En qué área trabajás?</label>
+            <select class="campo" id="t2" name="t2"><option value="">Elegí una opción</option><option value="alumbrado">Alumbrado público</option><option value="higiene">Higiene urbana</option></select>
+          </div>
+          <p class="texto-chico texto-suave" style="margin:.75rem 0 0">Conviene para más de 7 opciones. Con menos, mostrá las opciones a la vista. Elegí "Otro" para ver el campo.</p>
+        </div>
+
+        <div class="demo">
+          <p class="demo-titulo">Número / fecha / texto · <code>type</code> nativo</p>
+          <div class="pregunta" style="padding:0">
+            <label class="pregunta__enunciado" for="t9">¿Cuántas capacitaciones hiciste en el último año?</label>
+            <input class="campo campo--corto" id="t9" name="t9" type="number" min="0" max="50" inputmode="numeric">
+          </div>
+          <p class="texto-chico texto-suave" style="margin:.75rem 0 0">El celular abre el teclado correcto. Los límites van con <code>min</code>/<code>max</code> y el mensaje propio con <code>data-mensaje</code>.</p>
+        </div>
+
+        <div class="demo">
+          <p class="demo-titulo">Texto largo · <code>textarea.campo</code> + contador</p>
+          <div class="pregunta" style="padding:0">
+            <label class="pregunta__enunciado" for="t7">¿Qué propondrías para mejorar?</label>
+            <p class="pregunta__ayuda">No incluyas nombres ni datos personales.</p>
+            <textarea class="campo" id="t7" name="t7" maxlength="500"></textarea>
+            <div class="contador"></div>
+          </div>
+        </div>
+
+        <div class="demo">
+          <p class="demo-titulo">Matriz · <code>.matriz-pregunta</code> + <code>table.matriz</code></p>
+          <div class="pregunta matriz-pregunta" style="padding:0" data-nombre="m" role="group" aria-labelledby="t10">
+            <p class="pregunta__enunciado" id="t10">¿Cómo calificás la comunicación?</p>
+            <p class="pregunta__ayuda">1 = muy mala · 5 = muy buena</p>
+            <div class="matriz-envoltura">
+              <table class="matriz">
+                <thead><tr><th scope="col">Aspecto</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Con tu jefe/a</th><td><input type="radio" name="m1" value="1" aria-label="1"></td><td><input type="radio" name="m1" value="2" aria-label="2"></td><td><input type="radio" name="m1" value="3" aria-label="3"></td><td><input type="radio" name="m1" value="4" aria-label="4"></td><td><input type="radio" name="m1" value="5" aria-label="5"></td></tr>
+                  <tr><th scope="row">Con tus pares</th><td><input type="radio" name="m2" value="1" aria-label="1"></td><td><input type="radio" name="m2" value="2" aria-label="2"></td><td><input type="radio" name="m2" value="3" aria-label="3"></td><td><input type="radio" name="m2" value="4" aria-label="4"></td><td><input type="radio" name="m2" value="5" aria-label="5"></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="explica" style="margin-top:1rem">En la matriz, cada fila es una variable (<code>p08a_jefatura</code>…), con un máximo de 6 o 7 filas. La fila «Otro» es opcional, pero si se escribe un aspecto hay que calificarlo, y si se califica hay que escribir el aspecto.</p>
+    </section>
+
+    <!-- ===================== CONDICIONALES ===================== -->
+    <section id="condicionales">
+      <h2>Preguntas condicionales</h2>
+      <p class="explica">Con <code>data-mostrar-si</code> una pregunta (o una sección entera) aparece solo según otra respuesta. Lo que queda oculto se deshabilita: no se valida ni se envía, así que no hay valores "fantasma" en el dataset. Probalo:</p>
+      <div class="demo" id="demo-condicional">
+        <fieldset class="pregunta" style="padding:0 0 1rem">
+          <legend>¿Se resolvió tu trámite?</legend>
+          <div class="opciones opciones--2col">
+            <label class="opcion"><input type="radio" name="c1" value="si" checked> Sí</label>
+            <label class="opcion"><input type="radio" name="c1" value="no"> No</label>
+          </div>
+        </fieldset>
+        <div class="pregunta" data-demo-si="no" hidden>
+          <label class="pregunta__enunciado" for="c2">¿Qué pasó?</label>
+          <textarea class="campo" id="c2" name="c2"></textarea>
+        </div>
+      </div>
+      <div class="tabla-scroll" style="margin-top:1rem">
+        <table class="tabla-doc">
+          <thead><tr><th>Regla</th><th>Se muestra cuando…</th></tr></thead>
+          <tbody>
+            <tr><td><code>p07_resuelto=no</code></td><td>la respuesta es "no"</td></tr>
+            <tr><td><code>p04_tramite=licencia|obras</code></td><td>es cualquiera de esas</td></tr>
+            <tr><td><code>p02_genero!=ns_nc</code></td><td>es cualquier otra cosa</td></tr>
+            <tr><td><code>p12b_email</code></td><td>la pregunta fue respondida</td></tr>
+            <tr><td><code>p03_modalidad=calle &amp;&amp; p09_medios=whatsapp</code></td><td>se cumplen las dos</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== VALIDACIÓN ===================== -->
+    <section id="errores">
+      <h2>Validación y errores</h2>
+      <p class="explica">Se valida al tocar "Siguiente", no mientras se escribe. Si hay errores, el foco va a la primera pregunta con problemas. Al corregirla, el error desaparece solo. El borde del campo pasa a <code>--grave</code> y debajo aparece el mensaje con ícono, unido al campo con <code>aria-describedby</code> y <code>aria-invalid</code>.</p>
+      <div class="demo">
+        <fieldset class="pregunta pregunta--error" style="padding:0">
+          <legend>¿Por qué medio lo hiciste?<span class="requerido" aria-hidden="true">*</span></legend>
+          <div class="opciones opciones--2col">
+            <label class="opcion"><input type="checkbox" name="v1" value="a" checked> Presencial</label>
+            <label class="opcion"><input type="checkbox" name="v1" value="b" checked> Página web</label>
+            <label class="opcion"><input type="checkbox" name="v1" value="c" checked> Teléfono</label>
+          </div>
+          <p class="pregunta__error"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 17q.43 0 .71-.29T13 16t-.29-.71T12 15t-.71.29T11 16t.29.71T12 17m-1-4h2V7h-2zm1 9q-2.07 0-3.9-.79t-3.17-2.14T2.79 15.9T2 12t.79-3.9t2.14-3.17T8.1 2.79T12 2t3.9.79t3.17 2.14t2.14 3.17T22 12t-.79 3.9t-2.14 3.17t-3.17 2.14T12 22"/></svg>Elegí como máximo 2 opciones.</p>
+        </fieldset>
+      </div>
+      <h3>Mensajes estándar</h3>
+      <div class="tabla-scroll">
+        <table class="tabla-doc">
+          <thead><tr><th>Situación</th><th>Mensaje</th></tr></thead>
+          <tbody>
+            <tr><td>Obligatoria sin responder</td><td>Esta pregunta es obligatoria.</td></tr>
+            <tr><td>Menos del mínimo / más del máximo</td><td>Elegí al menos N opciones. · Elegí como máximo N opciones.</td></tr>
+            <tr><td>«Otro» marcado sin texto</td><td>Especificá a qué te referís con «Otro».</td></tr>
+            <tr><td>Fila «Otro» de la matriz a medias</td><td>Calificá el aspecto que agregaste en «Otro».</td></tr>
+            <tr><td>Justificación desfavorable vacía</td><td>Esta pregunta es obligatoria.</td></tr>
+            <tr><td>Filas de matriz sin responder</td><td>Falta responder 1 fila. · Faltan responder N filas.</td></tr>
+            <tr><td>Formato (correo, fecha, número)</td><td>El de <code>data-mensaje</code>, con un ejemplo: "Revisá el formato del correo (ej.: nombre@dominio.com)."</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== NAVEGACIÓN ===================== -->
+    <section id="navegacion">
+      <h2>Navegación</h2>
+      <p class="explica"><code>.navegacion</code> va una sola vez al final del formulario. "Anterior" se oculta en la primera sección y "Siguiente" se convierte en "Enviar respuestas" en la última. En el centro, <code>.guardado</code> avisa que hay un borrador en el dispositivo. En celular, los botones ocupan todo el ancho.</p>
+      <div class="demo">
+        <div class="navegacion" style="margin:0;padding:0;border:0">
+          <button type="button" class="boton boton--secundario">← Anterior</button>
+          <span class="guardado">Borrador guardado en este dispositivo · 11:58</span>
+          <div class="navegacion__derecha"><button type="button" class="boton boton--primario">Siguiente →</button></div>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="navegacion" style="margin:0;padding:0;border:0">
+          <button type="button" class="boton boton--secundario">← Anterior</button>
+          <div class="navegacion__derecha"><button type="button" class="boton boton--primario">Enviar respuestas</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FINAL ===================== -->
+    <section id="final">
+      <h2>Pantalla final</h2>
+      <p class="explica"><code>#final.seccion.final</code> reemplaza al formulario después del envío. Todo va centrado en una columna: ícono, agradecimiento, confirmación de que se recibieron las respuestas y un código de respuesta, que sirve si la persona quiere consultar o pedir que se borren sus datos. No lleva otras acciones.</p>
+      <div class="seccion final" style="margin:0">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m10.6 16.6l7.05-7.05l-1.4-1.4l-5.65 5.65l-2.85-2.85l-1.4 1.4zM12 22q-2.07 0-3.9-.79t-3.17-2.14T2.79 15.9T2 12t.79-3.9t2.14-3.17T8.1 2.79T12 2t3.9.79t3.17 2.14t2.14 3.17T22 12t-.79 3.9t-2.14 3.17t-3.17 2.14T12 22"/></svg>
+        <p class="titulo-l">¡Gracias por responder!</p>
+        <p>Recibimos tus respuestas.</p>
+        <p class="texto-chico">Código de respuesta: <span class="codigo-respuesta">MVQHLE</span></p>
+      </div>
+    </section>
+
+    <!-- ===================== DATOS ===================== -->
+    <section id="datos">
+      <h2>Datos y nombres de variables</h2>
+      <p class="explica">El <code>name</code> de cada campo es la columna del dataset que después usa el tablero. Por eso los nombres siguen una regla fija y coinciden con el libro de códigos.</p>
+      <div class="tabla-scroll">
+        <table class="tabla-doc">
+          <thead><tr><th>Regla</th><th>Ejemplo</th></tr></thead>
+          <tbody>
+            <tr><td>Número de pregunta con dos dígitos + concepto en minúscula, sin tildes</td><td><code>p01_area</code>, <code>p04_ambiente</code></td></tr>
+            <tr><td><code>p00</code> está reservado para el género, igual en todas las encuestas (se ve como pregunta 1)</td><td><code>p00_genero</code>, <code>p00_genero_detalle</code></td></tr>
+            <tr><td>Ítems de una matriz: letra después del número</td><td><code>p08a_jefatura</code>, <code>p08b_pares</code></td></tr>
+            <tr><td>Pregunta condicional o de seguimiento: letra <code>b</code></td><td><code>p07b_motivo</code></td></tr>
+            <tr><td>Texto de «Otro»: sufijo <code>_otro</code> (en matrices, la calificación va en <code>_otro_valor</code>)</td><td><code>p03_modalidad_otro</code>, <code>p08_otro</code> + <code>p08_otro_valor</code></td></tr>
+            <tr><td>Justificación desfavorable: sufijo <code>_porque</code></td><td><code>p04_ambiente_porque</code>, <code>p10_enps_porque</code></td></tr>
+            <tr><td>Likert: 5 = más favorable … 1 = menos favorable · NPS/eNPS: el número elegido</td><td><code>"p04_ambiente": "2"</code>, <code>"p10_enps": "9"</code></td></tr>
+            <tr><td>Valores: códigos cortos y estables, no el texto visible</td><td><code>mas_10</code>, <code>calle</code></td></tr>
+            <tr><td>No sabe / no contesta: siempre el mismo código, en todas las preguntas</td><td><code>ns_nc</code></td></tr>
+            <tr><td>Opción múltiple: se envía como lista</td><td><code>"p09_medios": ["reunion", "correo"]</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Qué se envía</h3>
+      <p class="explica">Cada respuesta se guarda con el identificador de la encuesta (<code>data-encuesta</code>), el código del formulario del SGC (<code>data-codigo-formulario</code>), su versión (<code>data-version</code>: subila cuando cambien las preguntas), un código de respuesta y la fecha <strong>redondeada a la hora</strong>. Los textos libres se envían ya sanitizados. Si el <code>&lt;form&gt;</code> tiene <code>data-endpoint</code>, el JSON se envía por POST.</p>
+      <div class="demo"><pre style="margin:0;font-family:var(--fuente-mono);font-size:.85rem;white-space:pre-wrap">{
+  "encuesta": "clima-laboral-2026",
+  "formulario": "FO-SGC-05-IDI.11",
+  "version": "1",
+  "codigo": "B33B36",
+  "fecha": "2026-11-19T13:00:00.000Z",
+  "respuestas": {
+    "p00_genero": "otra_identidad", "p00_genero_detalle": "no_binario",
+    "p02_antiguedad": "ns_nc",
+    "p03_modalidad": "otro", "p03_modalidad_otro": "Guardias rotativas",
+    "p04_ambiente": "2",
+    "p04_ambiente_porque": "Hay mucho ruido, mi mail es [correo omitido] y DNI [documento omitido]",
+    "p09_medios": ["reunion", "correo"],
+    "p10_enps": "9"
+  }
+}</pre></div>
+    </section>
+
+    <section id="footer">
+      <h2>Footer</h2>
+      <p class="explica">El mismo footer que el portal Datos Río Cuarto, en dos filas. Arriba: los escudos de la Secretaría y de Datos Río Cuarto (<code>assets/img/escudo-*.png</code>, gris oscuro sobre transparente; en modo oscuro se aclaran con <code>--filtro-escudo</code>) y los botones en píldora <code>.boton--secundario.boton--pildora</code>. Abajo: <strong>Elaboración</strong> y <strong>Fuente</strong>, y los enlaces <code>.enlaces-paginas</code> (llevan la flecha solos). En el portal, "Río Cuarto IA" y "Río Cuarto ODS" abren un modal; en una encuesta son enlaces al portal. En celular cada fila se apila. Es el que ves al final de esta página.</p>
+    </section>
+
+    <!-- ===================== ACCESIBILIDAD ===================== -->
+    <section id="accesibilidad">
+      <h2>Accesibilidad y redacción</h2>
+      <p class="explica">Mismos criterios WCAG AA que los tableros, más algunos propios de los formularios.</p>
+      <div class="rejilla-2">
+        <div class="demo">
+          <p class="demo-titulo">Ya resuelto por la plantilla</p>
+          <ul style="margin:0;padding-left:1.1rem;font-size:.92rem">
+            <li>"Saltar al contenido" como primer elemento del <code>&lt;body&gt;</code>.</li>
+            <li>Controles de 44 px de alto y opciones clickeables enteras.</li>
+            <li>Foco visible en todo (anillo de <code>--marca</code>).</li>
+            <li>Errores con texto e ícono, anunciados al lector de pantalla.</li>
+            <li>Al cambiar de sección, el foco va al título nuevo.</li>
+            <li>Respeta <code>prefers-reduced-motion</code>.</li>
+            <li>Versión imprimible: todas las secciones juntas, sin botones.</li>
+          </ul>
+        </div>
+        <div class="demo">
+          <p class="demo-titulo">A cargo de quien arma la encuesta</p>
+          <ul style="margin:0;padding-left:1.1rem;font-size:.92rem">
+            <li>Una idea por pregunta (nada de "¿el trato y el tiempo fueron buenos?").</li>
+            <li>Tuteo con voseo, igual que los tableros: "¿Qué edad tenés?".</li>
+            <li>Opciones excluyentes y exhaustivas. NS/NC y «Otro» ya los agrega el script: no los repitas con otro texto.</li>
+            <li>Datos sensibles solo si son necesarios, y siempre opcionales.</li>
+            <li>Duración real en <code>.meta</code>: probala con alguien antes de publicarla.</li>
+            <li>Cada <code>&lt;input&gt;</code> con su <code>&lt;label&gt;</code>, o <code>aria-label</code> en matrices y escalas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ============ MODAL: DECRETO 1681/2023 · POLÍTICA DE CALIDAD ============
+         Transcripción del decreto con las firmas digitalizadas de los firmantes.
+         Original escaneado: assets/docs/decreto-1681-2023.pdf -->
+    <dialog class="modal modal--norma" id="decreto-1681" aria-labelledby="decreto-1681-titulo">
+      <div class="modal__interior">
+        <div class="modal__cabecera modal__cabecera--fija">
+          <p class="modal__etiqueta">Decreto N° 1681/2023 · Política de Calidad</p>
+          <button type="button" class="modal__cerrar" data-cerrar-modal aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <article class="norma">
+          <header class="norma__membrete">
+            <img class="norma__escudo" src="assets/img/escudo-ciudad.png" alt="Escudo de la Ciudad de Río Cuarto">
+            <p class="norma__organismo">Municipalidad de la Ciudad de Río Cuarto</p>
+            <p class="norma__lema">"Las Islas Malvinas, Georgias del Sur y Sandwich del Sur son argentinas"</p>
+            <h2 class="norma__numero" id="decreto-1681-titulo">Decreto N° 1681/2023</h2>
+            <p class="norma__fecha">Río Cuarto, 21 de marzo de 2023</p>
+          </header>
+
+          <h3 class="norma__apartado">Visto:</h3>
+          <p>La decisión del Gobierno Municipal de establecer su Política de Calidad con el objetivo central del fortalecimiento, transparencia y la transformación institucional.</p>
+
+          <h3 class="norma__apartado">Y considerando:</h3>
+          <p>Que la COM en su Preámbulo establece como objetivos …<em>"defender el pleno respeto de los derechos humanos, exaltar los valores de la solidaridad, la equidad y la justicia social, favorecer el libre acceso a la salud, la educación y la cultura, preservar el ambiente y el patrimonio histórico y cultural de la ciudad, procurar el desarrollo armónico de la urbe y la ejecución de actividades económicas al servicio del bien común, promover la participación de todos los vecinos, fortalecer sus capacidades y determinar obligaciones considerando al Hombre, a la Familia y a la comunidad como bases fundamentales del accionar municipal….."</em></p>
+          <p>Que la adhesión a los Objetivos de Desarrollo Sostenible de la ONU dispuesta por la Ordenanza N° 148/2021 constituyó una oportunidad para que el Municipio estructure sus acciones en función de objetivos, metas concretas y realizables, de acuerdo a sus prioridades socioeconómicas y ambientales, como así también abordando los problemas e involucrando a los actores de la sociedad civil y del sector privado.</p>
+          <p>Que la preocupación por la calidad en el sector público se ha plasmado en toda Latinoamérica, en las Cartas de los Ciudadanos, donde las autoridades públicas establecen estándares del servicio que van a cumplir y plasman por escrito el compromiso a asumir frente a la ciudadanía.</p>
+          <p>Que uno de los objetivos prioritarios del Gobierno Municipal en materia de gestión administrativa, es potenciar la transparencia y receptividad del Estado hacia los ciudadanos, optimizando el uso de los recursos humanos y materiales que ellos financian a través del cumplimiento de sus obligaciones tributarias.</p>
+          <p>Que para ello, debe comprometerse a la totalidad de las dependencias de la Administración Pública Municipal a fin de lograr la efectiva satisfacción del ciudadano, teniendo en cuenta que detrás de cada trámite hay una necesidad o un derecho, y que toda demora ocasiona un perjuicio.</p>
+          <p>Que la modalidad de gestión del Municipio debe permitir un efectivo control social a través del suministro de información clara, precisa y comprensible para todos los ciudadanos, sobre el uso de los fondos públicos y sobre la atención que deben recibir y exigir en particular de cada servicio brindado por la Administración Pública Municipal.</p>
+          <p>Que es conveniente y necesario contar con un sistema articulado de información y seguimiento de la relación de los organismos públicos con los usuarios y beneficiarios de los servicios que brinda la Administración Pública Municipal, buscando transparentar su desempeño y rindiendo cuenta periódicamente del nivel de prestación alcanzado a través de estándares de calidad de servicio.</p>
+          <p>Que es importante rescatar, incorporar y potenciar, las iniciativas desarrolladas para la medición de la calidad en la prestación de los servicios a los ciudadanos y su posterior difusión pública.</p>
+          <p>Que la gestión pública del Municipio respalda la adopción de la Gestión de la Calidad, como una política pública que busca mejorar las prácticas propias de la administración gubernamental, fomentando la implementación de diversas herramientas afines.</p>
+          <p>Que la Gestión de la Calidad es una herramienta integral, que tiene como objetivo principal mejorar la relación de la administración pública con los ciudadanos, especialmente a través de la calidad de los servicios que brinda y en las premisas de Gobierno Abierto, siendo una estrategia que vincula la demanda de la sociedad con los resultados esperados del gobierno, empleando mecanismos caracterizados por un mayor grado de cooperación y de interacción entre el Estado y los ciudadanos.</p>
+          <p>Que este gobierno se encuentra trabajando en la certificación de procesos de calidad basados en normas internacionales de estandarización (ISO), lo que puede traducirse en el reconocimiento a la Gestión de la Calidad.</p>
+          <p>Que en el ámbito público, la calidad debe vincularse con buenos resultados, con procesos transparentes, responsabilidades compartidas, productividad, trabajo en equipo, y continúo mejoramiento en el desempeño y servicio al usuario.</p>
+          <p>Por ello;</p>
+
+          <p class="norma__decreta">El Intendente Municipal<br><span>Decreta:</span></p>
+
+          <p><strong>Artículo 1°.-</strong> ESTABLÉCESE la Política de Calidad de la Municipalidad de la Ciudad de Río Cuarto, de acuerdo con el Anexo Único que forma parte integrante de la presente.</p>
+          <p><strong>Artículo 2°.-</strong> Comprométase a todas las Secretarías y dependencias integrantes de la Estructura Funcional del Municipio a instrumentar y disponer los medios y acciones que resulten necesarias en pos de dar cumplimiento a lo dispuesto en el presente.</p>
+          <p><strong>Artículo 3°.-</strong> Instrúyase a la Secretaría de Economía para llevar a cabo las acciones vinculadas con la implementación, el mantenimiento y desarrollo del Sistema de Gestión de Calidad, actuando como órgano transversal soporte de calidad para todo el Municipio.</p>
+          <p><strong>Artículo 4°.-</strong> Invítase a los demás poderes y entes integrantes del Sector Público Municipal a adherir al presente.</p>
+          <p><strong>Artículo 5°.-</strong> Protocolícese, comuníquese, notifíquese, tómese razón por las reparticiones correspondientes, dése al R.M. y archívese.</p>
+
+          <div class="norma__firmantes">
+            <figure class="norma__firmante">
+              <img class="norma__firma" src="assets/img/firma-antonetti.png" alt="Firma del Cdor. Pablo J. Antonetti">
+              <figcaption><strong>Cdor. Pablo J. Antonetti</strong><br>Secretario de Economía</figcaption>
+            </figure>
+            <figure class="norma__firmante">
+              <img class="norma__firma" src="assets/img/firma-llamosas.png" alt="Firma del Abg. Juan Manuel Llamosas">
+              <figcaption><strong>Abg. Juan Manuel Llamosas</strong><br>Intendente Municipal</figcaption>
+            </figure>
+          </div>
+
+          <section class="norma__anexo" aria-labelledby="decreto-1681-anexo">
+            <h3 class="norma__numero" id="decreto-1681-anexo">Anexo Único</h3>
+            <p class="norma__subtitulo">Política de Calidad Municipalidad de Río Cuarto</p>
+            <p>La Municipalidad de Río Cuarto establece su Política de Calidad con el objetivo central de avanzar en el fortalecimiento, transparencia y transformación Institucional.</p>
+            <p>Para ello, trabaja en un modelo de ciudad sostenible, que sea reconocida por su justicia social, el desarrollo integral de las personas y el crecimiento productivo a través de políticas públicas innovadoras, participativas y transparentes. Convencidos de que este es el camino correcto, asumimos el compromiso de implementar, mantener y mejorar un Sistema de Gestión de la Calidad, de acuerdo a los requisitos aplicables bajo los siguientes ejes:</p>
+            <ul>
+              <li>Promover la digitalización, simplificación y la transparencia mediante la rendición de cuentas y el gobierno abierto, a fin de optimizar los procesos internos, haciendo un uso adecuado de los recursos.</li>
+              <li>Impulsar programas de gestión que favorezcan el desarrollo económico y social, la prevención y el cuidado de la salud, la educación y la protección de los derechos humanos, asegurando el desarrollo sostenible y el cuidado del medio ambiente.</li>
+              <li>Promover el trabajo colectivo y colaborativo, las articulaciones multinivel, potenciando el crecimiento del capital humano, generando oportunidades de aprendizaje de manera constante.</li>
+              <li>Avanzar en el diseño de políticas públicas basadas en evidencia e información para una mejor toma de decisiones en beneficio del ciudadano.</li>
+              <li>Desarrollar Políticas Públicas económicas municipales, de interés general de la ciudadanía, avanzando en los ODS, sustentabilidad y participación ciudadana.</li>
+            </ul>
+            <p>La Municipalidad de Río Cuarto, a partir de la implementación, mantenimiento y mejora de su Sistema de Gestión de la Calidad, se compromete a impulsar e instrumentar la mejora continua como herramienta de gestión, de acuerdo a los requisitos aplicables, diseñando políticas públicas basadas en evidencia e información para una mejor toma de decisiones en beneficio del ciudadano y el fortalecimiento institucional.</p>
+          </section>
+        </article>
+
+        <div class="modal__pie modal__pie--norma" style="justify-content:flex-end">
+          <button type="button" class="boton boton--primario" data-cerrar-modal>Entendido</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="pie" style="--ancho-pie:1160px">
+    <div class="pie__interior">
+
+      <div class="pie-fila pie-fila--superior">
+        <div class="pie-escudos">
+          <img src="assets/img/escudo-secretaria.png" alt="Río Cuarto Gobierno — Secretaría de Gestión y Participación Ciudadana">
+          <img src="assets/img/escudo-datos.png" alt="Datos Río Cuarto">
+        </div>
+        <div class="pie-acciones">
+          <!-- En el portal abren un modal; desde una encuesta llevan al portal -->
+          <a class="boton boton--secundario boton--pildora" href="https://datosabiertos.datosriocuarto.gob.ar/">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25zm-7.5.5L9 4L6.5 9.5L1 12l5.5 2.5L9 20l2.5-5.5L17 12zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25z"/></svg>
+            Río Cuarto IA
+          </a>
+          <a class="boton boton--secundario boton--pildora" href="https://datosabiertos.datosriocuarto.gob.ar/">
+            <img src="assets/img/ods/ods-rueda.png" alt="" width="20" height="20">
+            Río Cuarto ODS
+          </a>
+        </div>
+      </div>
+
+      <div class="pie-fila pie-fila--inferior">
+        <div class="pie-textos">
+          <p><strong>Elaboración:</strong> Sec. Gestión y Participación Ciudadana · Dir. de Estadística, Control de Calidad y Procesos</p>
+          <p><strong>Fuente:</strong> Registros administrativos y relevamientos estadísticos de las Secretarías del Gobierno de Río Cuarto (Catálogo 2024–2026).</p>
+        </div>
+        <nav class="enlaces-paginas" aria-label="Enlaces legales y del portal">
+          <a href="https://datosabiertos.datosriocuarto.gob.ar/privacidad.html">Política de Privacidad</a>
+          <a href="https://datosabiertos.datosriocuarto.gob.ar/terminos.html">Condiciones del Servicio</a>
+          <a href="sistema-de-diseno.html">Sistema de diseño</a>
+        </nav>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="js/encuesta.js"></script>
+  <script>
+    // Muestras de color: leen el valor real del token activo (cambia con el tema)
+    function aHex(rgb) {
+      // El navegador devuelve "rgb(r, g, b)" o, para color-mix, "color(srgb r g b)" con valores de 0 a 1
+      var m = rgb.match(/[\d.]+/g); if (!m) return rgb;
+      var escala = rgb.indexOf('color(') === 0 ? 255 : 1;
+      return '#' + m.slice(0, 3).map(function (n) { return Math.round(n * escala).toString(16).padStart(2, '0'); }).join('');
+    }
+    function pintarMuestras() {
+      var sonda = document.createElement('div'); document.body.appendChild(sonda);
+      document.querySelectorAll('[data-muestras]').forEach(function (cont) {
+        cont.innerHTML = cont.dataset.muestras.split('|').map(function (par) {
+          var p = par.split(':');
+          sonda.style.background = 'var(--' + p[0] + ')';
+          var valor = aHex(getComputedStyle(sonda).backgroundColor);
+          return '<div class="muestra"><div class="muestra__color" style="background:var(--' + p[0] + ')"></div>' +
+                 '<div class="muestra__info"><strong>' + p[1] + '</strong><span>--' + p[0] + ' · ' + valor + '</span></div></div>';
+        }).join('');
+      });
+      sonda.remove();
+    }
+    pintarMuestras();
+    document.addEventListener('tema:cambio', pintarMuestras);
+    new MutationObserver(pintarMuestras).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pintarMuestras);
+
+    // Demo de condicional
+    var demo = document.getElementById('demo-condicional');
+    demo.addEventListener('change', function () {
+      var v = demo.querySelector('input[name="c1"]:checked').value;
+      demo.querySelector('[data-demo-si]').hidden = v !== 'no';
+    });
+  </script>
+</body>
+</html>
