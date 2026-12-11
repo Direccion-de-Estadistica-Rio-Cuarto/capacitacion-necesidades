@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encuesta de Clima Laboral 2026</title>
+  <meta name="description" content="Encuesta anónima de clima laboral de la Subsecretaría de Servicios Públicos.">
+  <link rel="stylesheet" href="css/fuentes.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/tokens-encuesta.css">
+  <link rel="stylesheet" href="css/encuesta.css">
+  <script src="js/tema.js"></script>
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+  <header class="encabezado">
+    <div class="encabezado__interior">
+      <img class="logo" src="assets/img/logo-gobierno.webp" alt="Gobierno de Río Cuarto">
+      <span class="separador" aria-hidden="true"></span>
+      <div class="titulos">
+        <p class="titulos__principal">Sec. Gestión y Participación Ciudadana</p>
+        <p class="titulos__secundario">Dir. de Estadística, Control de Calidad y Procesos</p>
+      </div>
+      <div class="encabezado-acciones">
+        <button type="button" class="boton-tema" id="boton-tema" aria-label="Cambiar entre modo claro y oscuro">
+          <svg class="icono-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+          <svg class="icono-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+
+    <!-- ============ TÍTULO + MODO ============ -->
+    <div class="encuesta-titulo">
+      <div>
+        <h1 class="titulo-xl">Encuesta de Clima Laboral 2026</h1>
+        <p class="encuesta-subtitulo">Subsecretaría de Servicios Públicos · Gobierno de Río Cuarto</p>
+      </div>
+      <!-- Alterna entre una sección por vez y el formulario completo (lo maneja js/encuesta.js) -->
+      <button type="button" class="boton boton--secundario boton-modo" data-accion="modo" form="encuesta" aria-pressed="false">
+        <svg class="icono icono-completo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/></svg>
+        <svg class="icono icono-pasos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="5" width="10" height="14" rx="1.5"/><path d="M3 7v10M21 7v10"/></svg>
+        <span data-texto-modo>Ver formulario completo</span>
+      </button>
+    </div>
+
+    <!-- ============ PANELES DE APERTURA ============
+         data-portada: se ven solo al abrir la encuesta (primera sección o formulario completo) -->
+    <div class="portada" data-portada>
+      <ul class="chips" aria-label="Datos del formulario">
+        <li class="chip">
+          <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+          Código: FO-SGC-05-IDI.11
+        </li>
+        <li class="chip">
+          <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10c-4-1.5-7-5.5-7-10V6z"/><path d="m9 12l2 2l4-4"/></svg>
+          Anónima y confidencial (k-anonimato n ≥ 5)
+        </li>
+        <li>
+          <button type="button" class="boton boton--sutil boton-protocolo" data-abrir-modal="protocolo">
+            <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10c-4-1.5-7-5.5-7-10V6z"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg>
+            Ver protocolo técnico de anonimato
+          </button>
+        </li>
+        <li class="chip chip--norma"><span class="chip__punto" aria-hidden="true"></span>Sistema de Gestión de Calidad · <button type="button" class="enlace-norma" data-abrir-modal="decreto-1681">Decreto N° 1681/2023</button></li>
+      </ul>
+
+      <div class="aviso aviso--info" role="note">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 17h2v-6h-2zm1-8q.43 0 .71-.29T13 8t-.29-.71T12 7t-.71.29T11 8t.29.71T12 9m0 13q-2.07 0-3.9-.79t-3.17-2.14T2.79 15.9T2 12t.79-3.9t2.14-3.17T8.1 2.79T12 2t3.9.79t3.17 2.14t2.14 3.17T22 12t-.79 3.9t-2.14 3.17t-3.17 2.14T12 22"/></svg>
+        <div>
+          <p class="aviso__titulo">Propósito</p>
+          <p>Esta encuesta forma parte del Sistema de Gestión de Calidad y Procesos. Su objetivo es conocer cómo percibís tu lugar de trabajo, para identificar fortalezas y oportunidades de mejora.</p>
+          <ul>
+            <li><strong>Es anónima y confidencial.</strong></li>
+            <li><strong>Tu participación es voluntaria</strong>, pero muy importante para que los resultados reflejen la realidad del área.</li>
+            <li><strong>La información será usada solo con fines de diagnóstico y mejora.</strong></li>
+          </ul>
+          <p><strong>Tu aporte es muy valioso. ¡Gracias por participar!</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aparece si hay un borrador guardado en el dispositivo -->
+    <div class="aviso aviso--alerta" id="aviso-borrador" role="status" hidden>
+      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1 21L12 2l11 19zm11-3q.43 0 .71-.29T13 17t-.29-.71T12 16t-.71.29T11 17t.29.71T12 18m-1-3h2v-5h-2z"/></svg>
+      <div>
+        <p class="aviso__titulo">Retomamos donde dejaste</p>
+        <p>Recuperamos las respuestas que habías empezado. <button type="button" class="boton boton--sutil boton--chico" data-accion="descartar">Empezar de nuevo</button></p>
+      </div>
+    </div>
+
+    <!-- ============ PROGRESO ============ -->
+    <div class="progreso">
+      <div class="progreso__info"><strong data-paso>Sección 1 de 4</strong><span data-porcentaje>0% completado</span></div>
+      <div class="progreso__barra" role="progressbar" aria-label="Avance de la encuesta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progreso__relleno"></div>
+      </div>
+    </div>
+
+    <!-- ============ FORMULARIO ============
+         data-encuesta: identificador · data-codigo-formulario: código del SGC
+         data-endpoint: URL que recibe un POST JSON (vacío = solo genera el JSON)
+         Los números, el asterisco, la línea de tipo, NS/NC, «Otro» y las
+         justificaciones los agrega js/encuesta.js: acá solo va lo propio de cada pregunta. -->
+    <form class="encuesta" id="encuesta" data-encuesta="clima-laboral-2026" data-codigo-formulario="FO-SGC-05-IDI.11" data-version="1" data-endpoint="" novalidate>
+
+      <!-- ===== SECCIÓN 1 ===== -->
+      <section class="seccion" aria-labelledby="s1-titulo">
+        <div class="seccion__encabezado">
+          <span class="seccion__numero">Bloque 1</span>
+          <h2 class="titulo-l" id="s1-titulo">Datos generales</h2>
+          <p>Solo para agrupar las respuestas. Ningún grupo con menos de 5 respuestas se publica por separado.</p>
+        </div>
+
+        <!-- Lista desplegable -->
+        <div class="pregunta" data-requerida>
+          <label class="pregunta__enunciado" for="p01">¿En qué área trabajás?</label>
+          <select class="campo" id="p01" name="p01_area" required>
+            <option value="">Elegí una opción</option>
+            <option value="alumbrado">Alumbrado público</option>
+            <option value="espacios_verdes">Espacios verdes</option>
+            <option value="higiene">Higiene urbana</option>
+            <option value="mantenimiento">Mantenimiento vial</option>
+            <option value="administracion">Administración</option>
+          </select>
+        </div>
+
+        <!-- Opción única -->
+        <fieldset class="pregunta" data-requerida>
+          <legend>¿Cuánto tiempo hace que trabajás en el área?</legend>
+          <div class="opciones opciones--2col">
+            <label class="opcion"><input type="radio" name="p02_antiguedad" value="menos_1"> Menos de 1 año</label>
+            <label class="opcion"><input type="radio" name="p02_antiguedad" value="1_5"> De 1 a 5 años</label>
+            <label class="opcion"><input type="radio" name="p02_antiguedad" value="6_10"> De 6 a 10 años</label>
+            <label class="opcion"><input type="radio" name="p02_antiguedad" value="mas_10"> Más de 10 años</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="pregunta" data-requerida>
+          <legend>¿Cuál es tu modalidad de trabajo?</legend>
+          <div class="opciones opciones--2col">
+            <label class="opcion"><input type="radio" name="p03_modalidad" value="calle"> En calle / territorio</label>
+            <label class="opcion"><input type="radio" name="p03_modalidad" value="oficina"> En oficina</label>
+            <label class="opcion"><input type="radio" name="p03_modalidad" value="mixta"> Mixta</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ===== SECCIÓN 2 ===== -->
+      <section class="seccion" aria-labelledby="s2-titulo" hidden>
+        <div class="seccion__encabezado">
+          <span class="seccion__numero">Bloque 2</span>
+          <h2 class="titulo-l" id="s2-titulo">Ambiente y condiciones de trabajo</h2>
+          <p>Si elegís «Poco conforme» o «Nada conforme», te vamos a pedir que nos cuentes por qué.</p>
+        </div>
+
+        <!-- Likert: solo enunciado, nombre y escala. Las caras, la leyenda de la escala,
+             NS/NC, Otro y la justificación desfavorable las arma el script. -->
+        <fieldset class="pregunta" data-tipo="likert" data-escala="conformidad" data-nombre="p04_ambiente" data-requerida>
+          <legend>En general, ¿cómo te sentís con el ambiente laboral?</legend>
+        </fieldset>
+
+        <fieldset class="pregunta" data-tipo="likert" data-escala="conformidad" data-nombre="p05_condiciones" data-requerida>
+          <legend>¿Qué tan conforme estás con las condiciones físicas de tu lugar de trabajo (espacio, temperatura, limpieza)?</legend>
+        </fieldset>
+
+        <fieldset class="pregunta" data-tipo="likert" data-escala="conformidad" data-nombre="p06_herramientas" data-requerida>
+          <legend>¿Qué tan conforme estás con las herramientas y los elementos de seguridad que recibís?</legend>
+        </fieldset>
+      </section>
+
+      <!-- ===== SECCIÓN 3 ===== -->
+      <section class="seccion" aria-labelledby="s3-titulo" hidden>
+        <div class="seccion__encabezado">
+          <span class="seccion__numero">Bloque 3</span>
+          <h2 class="titulo-l" id="s3-titulo">Liderazgo y comunicación</h2>
+        </div>
+
+        <fieldset class="pregunta" data-tipo="likert" data-escala="acuerdo" data-nombre="p07_reconocimiento" data-requerida>
+          <legend>«Mi jefe o jefa reconoce el trabajo bien hecho.»</legend>
+        </fieldset>
+
+        <!-- Matriz (el script suma la columna NS/NC y la fila «Otro») -->
+        <div class="pregunta matriz-pregunta" data-nombre="p08" data-requerida role="group" aria-labelledby="p08-enunciado">
+          <p class="pregunta__enunciado" id="p08-enunciado">¿Cómo calificás la comunicación en tu área?</p>
+          <p class="pregunta__ayuda">1 = muy mala · 5 = muy buena</p>
+          <div class="matriz-envoltura">
+            <table class="matriz">
+              <thead><tr><th scope="col"><span class="texto-chico">Aspecto</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Con tu jefe o jefa</th>
+                  <td><input type="radio" name="p08a_jefatura" value="1" aria-label="Con tu jefe o jefa: 1"></td><td><input type="radio" name="p08a_jefatura" value="2" aria-label="Con tu jefe o jefa: 2"></td><td><input type="radio" name="p08a_jefatura" value="3" aria-label="Con tu jefe o jefa: 3"></td><td><input type="radio" name="p08a_jefatura" value="4" aria-label="Con tu jefe o jefa: 4"></td><td><input type="radio" name="p08a_jefatura" value="5" aria-label="Con tu jefe o jefa: 5"></td></tr>
+                <tr><th scope="row">Con tus compañeros/as</th>
+                  <td><input type="radio" name="p08b_pares" value="1" aria-label="Con tus compañeros/as: 1"></td><td><input type="radio" name="p08b_pares" value="2" aria-label="Con tus compañeros/as: 2"></td><td><input type="radio" name="p08b_pares" value="3" aria-label="Con tus compañeros/as: 3"></td><td><input type="radio" name="p08b_pares" value="4" aria-label="Con tus compañeros/as: 4"></td><td><input type="radio" name="p08b_pares" value="5" aria-label="Con tus compañeros/as: 5"></td></tr>
+                <tr><th scope="row">Con otras áreas</th>
+                  <td><input type="radio" name="p08c_areas" value="1" aria-label="Con otras áreas: 1"></td><td><input type="radio" name="p08c_areas" value="2" aria-label="Con otras áreas: 2"></td><td><input type="radio" name="p08c_areas" value="3" aria-label="Con otras áreas: 3"></td><td><input type="radio" name="p08c_areas" value="4" aria-label="Con otras áreas: 4"></td><td><input type="radio" name="p08c_areas" value="5" aria-label="Con otras áreas: 5"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Opción múltiple con máximo -->
+        <fieldset class="pregunta" data-requerida data-max="2">
+          <legend>¿Por qué medios te enterás de las novedades del área?</legend>
+          <p class="pregunta__ayuda">Podés marcar hasta 2.</p>
+          <div class="opciones opciones--2col">
+            <label class="opcion"><input type="checkbox" name="p09_medios" value="reunion"> Reuniones</label>
+            <label class="opcion"><input type="checkbox" name="p09_medios" value="whatsapp"> Grupos de WhatsApp</label>
+            <label class="opcion"><input type="checkbox" name="p09_medios" value="correo"> Correo electrónico</label>
+            <label class="opcion"><input type="checkbox" name="p09_medios" value="companeros"> Por compañeros/as</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ===== SECCIÓN 4 ===== -->
+      <section class="seccion" aria-labelledby="s4-titulo" hidden>
+        <div class="seccion__encabezado">
+          <span class="seccion__numero">Bloque 4</span>
+          <h2 class="titulo-l" id="s4-titulo">Recomendación y propuestas</h2>
+        </div>
+
+        <!-- eNPS: 0 a 10 (data-desde="1" para 1 a 10). Detractores (0–6) justifican. -->
+        <fieldset class="pregunta" data-tipo="enps" data-nombre="p10_enps" data-requerida>
+          <legend>¿Recomendarías trabajar en tu área a alguien conocido?</legend>
+        </fieldset>
+
+        <!-- Número -->
+        <div class="pregunta">
+          <label class="pregunta__enunciado" for="p11">¿Cuántas capacitaciones hiciste en el último año?</label>
+          <input class="campo campo--corto" id="p11" name="p11_capacitaciones" type="number" min="0" max="50" inputmode="numeric" data-mensaje="Ingresá un número entre 0 y 50.">
+        </div>
+
+        <!-- Texto largo -->
+        <div class="pregunta">
+          <label class="pregunta__enunciado" for="p12">¿Qué propondrías para mejorar el clima de trabajo en tu área?</label>
+          <p class="pregunta__ayuda" id="p12-ayuda">No incluyas nombres ni datos personales: si los escribís por error, se ocultan antes de guardarse.</p>
+          <textarea class="campo" id="p12" name="p12_propuestas" maxlength="800" aria-describedby="p12-ayuda"></textarea>
+          <div class="contador" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <div class="aviso aviso--grave" id="aviso-error" role="alert" hidden>
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 17q.43 0 .71-.29T13 16t-.29-.71T12 15t-.71.29T11 16t.29.71T12 17m-1-4h2V7h-2zm1 9q-2.07 0-3.9-.79t-3.17-2.14T2.79 15.9T2 12t.79-3.9t2.14-3.17T8.1 2.79T12 2t3.9.79t3.17 2.14t2.14 3.17T22 12t-.79 3.9t-2.14 3.17t-3.17 2.14T12 22"/></svg>
+        <div>
+          <p class="aviso__titulo">No pudimos enviar tus respuestas</p>
+          <p>Revisá tu conexión y volvé a intentar. Tus respuestas siguen guardadas en este dispositivo.</p>
+        </div>
+      </div>
+
+      <!-- ===== NAVEGACIÓN ===== -->
+      <div class="navegacion">
+        <button type="button" class="boton boton--secundario" data-accion="anterior" hidden>← Anterior</button>
+        <span class="guardado" aria-live="polite"></span>
+        <div class="navegacion__derecha">
+          <button type="button" class="boton boton--primario" data-accion="siguiente">Siguiente →</button>
+          <button type="submit" class="boton boton--primario" data-accion="enviar" hidden>Enviar respuestas</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- ============ PANTALLA FINAL ============ -->
+    <section class="seccion final" id="final" hidden aria-labelledby="final-titulo">
+      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m10.6 16.6l7.05-7.05l-1.4-1.4l-5.65 5.65l-2.85-2.85l-1.4 1.4zM12 22q-2.07 0-3.9-.79t-3.17-2.14T2.79 15.9T2 12t.79-3.9t2.14-3.17T8.1 2.79T12 2t3.9.79t3.17 2.14t2.14 3.17T22 12t-.79 3.9t-2.14 3.17t-3.17 2.14T12 22"/></svg>
+      <h2 class="titulo-l" id="final-titulo" tabindex="-1">¡Gracias por participar!</h2>
+      <p>Recibimos tus respuestas.</p>
+      <p class="texto-chico">Código de respuesta: <span class="codigo-respuesta" data-codigo>—</span></p>
+    </section>
+
+    <!-- ============ MODAL: PROTOCOLO DE ANONIMATO ============ -->
+    <dialog class="modal" id="protocolo" aria-labelledby="protocolo-titulo">
+      <div class="modal__interior">
+        <div class="modal__cabecera">
+          <h2 class="modal__titulo" id="protocolo-titulo">
+            <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10c-4-1.5-7-5.5-7-10V6z"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg>
+            Protocolo de Anonimato Técnico y Estadístico
+          </h2>
+          <button type="button" class="modal__cerrar" data-cerrar-modal aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <p>En cumplimiento del diseño metodológico de la <strong>Dirección General de Estadísticas, Control de Calidad y Procesos</strong>, este instrumento aplica cinco salvaguardas técnicas:</p>
+        <ul>
+          <li><strong>Sin datos identificatorios:</strong> no se solicita nombre, DNI, legajo ni correo electrónico.</li>
+          <li><strong>Sin registro de IP ni metadatos:</strong> el repositorio descarta direcciones IP y huellas del navegador.</li>
+          <li><strong>Sello temporal redondeado a la hora:</strong> la marca de tiempo se trunca a la hora en punto (<code>HH:00:00</code>) para evitar la trazabilidad por minuto exacto.</li>
+          <li><strong>Regla de los 5 casos (<em>k</em>-anonimato <em>n</em> ≥ 5):</strong> ningún cruce por área, modalidad o antigüedad se publica si cuenta con menos de 5 respuestas.</li>
+          <li><strong>Sanitización automática de texto libre:</strong> cualquier número de documento o correo ingresado accidentalmente en los comentarios abiertos se enmascara antes de guardarse.</li>
+        </ul>
+        <div class="modal__pie">
+          <button type="button" class="boton boton--primario" data-cerrar-modal>Entendido</button>
+        </div>
+      </div>
+    </dialog>
+    <!-- ============ MODAL: DECRETO 1681/2023 · POLÍTICA DE CALIDAD ============
+         Transcripción del decreto con las firmas digitalizadas de los firmantes.
+         Original escaneado: assets/docs/decreto-1681-2023.pdf -->
+    <dialog class="modal modal--norma" id="decreto-1681" aria-labelledby="decreto-1681-titulo">
+      <div class="modal__interior">
+        <div class="modal__cabecera modal__cabecera--fija">
+          <p class="modal__etiqueta">Decreto N° 1681/2023 · Política de Calidad</p>
+          <button type="button" class="modal__cerrar" data-cerrar-modal aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <article class="norma">
+          <header class="norma__membrete">
+            <img class="norma__escudo" src="assets/img/escudo-ciudad.png" alt="Escudo de la Ciudad de Río Cuarto">
+            <p class="norma__organismo">Municipalidad de la Ciudad de Río Cuarto</p>
+            <p class="norma__lema">"Las Islas Malvinas, Georgias del Sur y Sandwich del Sur son argentinas"</p>
+            <h2 class="norma__numero" id="decreto-1681-titulo">Decreto N° 1681/2023</h2>
+            <p class="norma__fecha">Río Cuarto, 21 de marzo de 2023</p>
+          </header>
+
+          <h3 class="norma__apartado">Visto:</h3>
+          <p>La decisión del Gobierno Municipal de establecer su Política de Calidad con el objetivo central del fortalecimiento, transparencia y la transformación institucional.</p>
+
+          <h3 class="norma__apartado">Y considerando:</h3>
+          <p>Que la COM en su Preámbulo establece como objetivos …<em>"defender el pleno respeto de los derechos humanos, exaltar los valores de la solidaridad, la equidad y la justicia social, favorecer el libre acceso a la salud, la educación y la cultura, preservar el ambiente y el patrimonio histórico y cultural de la ciudad, procurar el desarrollo armónico de la urbe y la ejecución de actividades económicas al servicio del bien común, promover la participación de todos los vecinos, fortalecer sus capacidades y determinar obligaciones considerando al Hombre, a la Familia y a la comunidad como bases fundamentales del accionar municipal….."</em></p>
+          <p>Que la adhesión a los Objetivos de Desarrollo Sostenible de la ONU dispuesta por la Ordenanza N° 148/2021 constituyó una oportunidad para que el Municipio estructure sus acciones en función de objetivos, metas concretas y realizables, de acuerdo a sus prioridades socioeconómicas y ambientales, como así también abordando los problemas e involucrando a los actores de la sociedad civil y del sector privado.</p>
+          <p>Que la preocupación por la calidad en el sector público se ha plasmado en toda Latinoamérica, en las Cartas de los Ciudadanos, donde las autoridades públicas establecen estándares del servicio que van a cumplir y plasman por escrito el compromiso a asumir frente a la ciudadanía.</p>
+          <p>Que uno de los objetivos prioritarios del Gobierno Municipal en materia de gestión administrativa, es potenciar la transparencia y receptividad del Estado hacia los ciudadanos, optimizando el uso de los recursos humanos y materiales que ellos financian a través del cumplimiento de sus obligaciones tributarias.</p>
+          <p>Que para ello, debe comprometerse a la totalidad de las dependencias de la Administración Pública Municipal a fin de lograr la efectiva satisfacción del ciudadano, teniendo en cuenta que detrás de cada trámite hay una necesidad o un derecho, y que toda demora ocasiona un perjuicio.</p>
+          <p>Que la modalidad de gestión del Municipio debe permitir un efectivo control social a través del suministro de información clara, precisa y comprensible para todos los ciudadanos, sobre el uso de los fondos públicos y sobre la atención que deben recibir y exigir en particular de cada servicio brindado por la Administración Pública Municipal.</p>
+          <p>Que es conveniente y necesario contar con un sistema articulado de información y seguimiento de la relación de los organismos públicos con los usuarios y beneficiarios de los servicios que brinda la Administración Pública Municipal, buscando transparentar su desempeño y rindiendo cuenta periódicamente del nivel de prestación alcanzado a través de estándares de calidad de servicio.</p>
+          <p>Que es importante rescatar, incorporar y potenciar, las iniciativas desarrolladas para la medición de la calidad en la prestación de los servicios a los ciudadanos y su posterior difusión pública.</p>
+          <p>Que la gestión pública del Municipio respalda la adopción de la Gestión de la Calidad, como una política pública que busca mejorar las prácticas propias de la administración gubernamental, fomentando la implementación de diversas herramientas afines.</p>
+          <p>Que la Gestión de la Calidad es una herramienta integral, que tiene como objetivo principal mejorar la relación de la administración pública con los ciudadanos, especialmente a través de la calidad de los servicios que brinda y en las premisas de Gobierno Abierto, siendo una estrategia que vincula la demanda de la sociedad con los resultados esperados del gobierno, empleando mecanismos caracterizados por un mayor grado de cooperación y de interacción entre el Estado y los ciudadanos.</p>
+          <p>Que este gobierno se encuentra trabajando en la certificación de procesos de calidad basados en normas internacionales de estandarización (ISO), lo que puede traducirse en el reconocimiento a la Gestión de la Calidad.</p>
+          <p>Que en el ámbito público, la calidad debe vincularse con buenos resultados, con procesos transparentes, responsabilidades compartidas, productividad, trabajo en equipo, y continúo mejoramiento en el desempeño y servicio al usuario.</p>
+          <p>Por ello;</p>
+
+          <p class="norma__decreta">El Intendente Municipal<br><span>Decreta:</span></p>
+
+          <p><strong>Artículo 1°.-</strong> ESTABLÉCESE la Política de Calidad de la Municipalidad de la Ciudad de Río Cuarto, de acuerdo con el Anexo Único que forma parte integrante de la presente.</p>
+          <p><strong>Artículo 2°.-</strong> Comprométase a todas las Secretarías y dependencias integrantes de la Estructura Funcional del Municipio a instrumentar y disponer los medios y acciones que resulten necesarias en pos de dar cumplimiento a lo dispuesto en el presente.</p>
+          <p><strong>Artículo 3°.-</strong> Instrúyase a la Secretaría de Economía para llevar a cabo las acciones vinculadas con la implementación, el mantenimiento y desarrollo del Sistema de Gestión de Calidad, actuando como órgano transversal soporte de calidad para todo el Municipio.</p>
+          <p><strong>Artículo 4°.-</strong> Invítase a los demás poderes y entes integrantes del Sector Público Municipal a adherir al presente.</p>
+          <p><strong>Artículo 5°.-</strong> Protocolícese, comuníquese, notifíquese, tómese razón por las reparticiones correspondientes, dése al R.M. y archívese.</p>
+
+          <div class="norma__firmantes">
+            <figure class="norma__firmante">
+              <img class="norma__firma" src="assets/img/firma-antonetti.png" alt="Firma del Cdor. Pablo J. Antonetti">
+              <figcaption><strong>Cdor. Pablo J. Antonetti</strong><br>Secretario de Economía</figcaption>
+            </figure>
+            <figure class="norma__firmante">
+              <img class="norma__firma" src="assets/img/firma-llamosas.png" alt="Firma del Abg. Juan Manuel Llamosas">
+              <figcaption><strong>Abg. Juan Manuel Llamosas</strong><br>Intendente Municipal</figcaption>
+            </figure>
+          </div>
+
+          <section class="norma__anexo" aria-labelledby="decreto-1681-anexo">
+            <h3 class="norma__numero" id="decreto-1681-anexo">Anexo Único</h3>
+            <p class="norma__subtitulo">Política de Calidad Municipalidad de Río Cuarto</p>
+            <p>La Municipalidad de Río Cuarto establece su Política de Calidad con el objetivo central de avanzar en el fortalecimiento, transparencia y transformación Institucional.</p>
+            <p>Para ello, trabaja en un modelo de ciudad sostenible, que sea reconocida por su justicia social, el desarrollo integral de las personas y el crecimiento productivo a través de políticas públicas innovadoras, participativas y transparentes. Convencidos de que este es el camino correcto, asumimos el compromiso de implementar, mantener y mejorar un Sistema de Gestión de la Calidad, de acuerdo a los requisitos aplicables bajo los siguientes ejes:</p>
+            <ul>
+              <li>Promover la digitalización, simplificación y la transparencia mediante la rendición de cuentas y el gobierno abierto, a fin de optimizar los procesos internos, haciendo un uso adecuado de los recursos.</li>
+              <li>Impulsar programas de gestión que favorezcan el desarrollo económico y social, la prevención y el cuidado de la salud, la educación y la protección de los derechos humanos, asegurando el desarrollo sostenible y el cuidado del medio ambiente.</li>
+              <li>Promover el trabajo colectivo y colaborativo, las articulaciones multinivel, potenciando el crecimiento del capital humano, generando oportunidades de aprendizaje de manera constante.</li>
+              <li>Avanzar en el diseño de políticas públicas basadas en evidencia e información para una mejor toma de decisiones en beneficio del ciudadano.</li>
+              <li>Desarrollar Políticas Públicas económicas municipales, de interés general de la ciudadanía, avanzando en los ODS, sustentabilidad y participación ciudadana.</li>
+            </ul>
+            <p>La Municipalidad de Río Cuarto, a partir de la implementación, mantenimiento y mejora de su Sistema de Gestión de la Calidad, se compromete a impulsar e instrumentar la mejora continua como herramienta de gestión, de acuerdo a los requisitos aplicables, diseñando políticas públicas basadas en evidencia e información para una mejor toma de decisiones en beneficio del ciudadano y el fortalecimiento institucional.</p>
+          </section>
+        </article>
+
+        <div class="modal__pie modal__pie--norma">
+          <a class="boton boton--secundario" data-enlace-pdf href="assets/docs/decreto-1681-2023.pdf" target="_blank" rel="noopener">
+            <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15l3 3l3-3"/></svg>
+            Ver documento original (PDF)
+          </a>
+          <button type="button" class="boton boton--primario" data-cerrar-modal>Entendido</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="pie">
+    <div class="pie__interior">
+
+      <div class="pie-fila pie-fila--superior">
+        <div class="pie-escudos">
+          <img src="assets/img/escudo-secretaria.png" alt="Río Cuarto Gobierno — Secretaría de Gestión y Participación Ciudadana">
+          <img src="assets/img/escudo-datos.png" alt="Datos Río Cuarto">
+        </div>
+        <div class="pie-acciones">
+          <!-- En el portal abren un modal; desde una encuesta llevan al portal -->
+          <a class="boton boton--secundario boton--pildora" href="https://datosabiertos.datosriocuarto.gob.ar/">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25zm-7.5.5L9 4L6.5 9.5L1 12l5.5 2.5L9 20l2.5-5.5L17 12zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25z"/></svg>
+            Río Cuarto IA
+          </a>
+          <a class="boton boton--secundario boton--pildora" href="https://datosabiertos.datosriocuarto.gob.ar/">
+            <img src="assets/img/ods/ods-rueda.png" alt="" width="20" height="20">
+            Río Cuarto ODS
+          </a>
+        </div>
+      </div>
+
+      <div class="pie-fila pie-fila--inferior">
+        <div class="pie-textos">
+          <p><strong>Elaboración:</strong> Sec. Gestión y Participación Ciudadana · Dir. de Estadística, Control de Calidad y Procesos</p>
+          <p><strong>Fuente:</strong> Registros administrativos y relevamientos estadísticos de las Secretarías del Gobierno de Río Cuarto (Catálogo 2024–2026).</p>
+        </div>
+        <nav class="enlaces-paginas" aria-label="Enlaces legales y del portal">
+          <a href="https://datosabiertos.datosriocuarto.gob.ar/privacidad.html">Política de Privacidad</a>
+          <a href="https://datosabiertos.datosriocuarto.gob.ar/terminos.html">Condiciones del Servicio</a>
+          <a href="sistema-de-diseno.html">Sistema de diseño</a>
+        </nav>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="js/encuesta.js"></script>
+</body>
+</html>
