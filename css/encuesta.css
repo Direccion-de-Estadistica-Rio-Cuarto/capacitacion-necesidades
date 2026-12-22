@@ -420,6 +420,14 @@ abbr[title] { text-decoration: none; }
 .boton--pildora { border-radius: 999px; padding: 10px 18px; font-size: .95rem; }
 .boton--pildora .icono { color: var(--marca-enlace); width: 22px; height: 22px; }
 .boton--pildora img { width: 20px; height: 20px; }
+/* Botón en píldora desactivado (p. ej. «En mantenimiento») */
+.boton--pildora:disabled { opacity: .6; cursor: not-allowed; }
+.boton--pildora:disabled img, .boton--pildora:disabled .icono { filter: grayscale(1); }
+.pildora__estado {
+  margin-left: .15rem; padding: .1rem .5rem; border-radius: 999px; font-size: .72rem; font-weight: 600;
+  background: var(--neutro-fondo); color: var(--texto-suave); white-space: nowrap;
+}
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 420px) { .boton--pildora { padding: 8px 13px; font-size: .9rem; } .pie-acciones { gap: 8px; } }
 
 /* --- Chip de norma (como "Catálogo verificado · Ord. N° 162/2025" del portal) */

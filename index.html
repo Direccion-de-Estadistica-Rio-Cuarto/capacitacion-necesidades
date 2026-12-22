@@ -487,15 +487,19 @@
           <img src="assets/img/escudo-datos.png" alt="Datos Río Cuarto">
         </div>
         <div class="pie-acciones">
-          <!-- En el portal abren un modal; desde una encuesta llevan al portal -->
-          <a class="boton boton--secundario boton--pildora" href="https://datosabiertos.datosriocuarto.gob.ar/">
+          <!-- EN MANTENIMIENTO: botones desactivados. Para reactivarlos, quitar disabled,
+               aria-describedby y la leyenda .pildora__estado, y volver a darles su acción. -->
+          <button type="button" class="boton boton--secundario boton--pildora" disabled aria-describedby="pie-mantenimiento" title="En mantenimiento">
             <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25zm-7.5.5L9 4L6.5 9.5L1 12l5.5 2.5L9 20l2.5-5.5L17 12zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25z"/></svg>
             Río Cuarto IA
-          </a>
-          <a class="boton boton--secundario boton--pildora" href="https://datosabiertos.datosriocuarto.gob.ar/">
+            <span class="pildora__estado" aria-hidden="true">En mantenimiento</span>
+          </button>
+          <button type="button" class="boton boton--secundario boton--pildora" disabled aria-describedby="pie-mantenimiento" title="En mantenimiento">
             <img src="assets/img/ods/ods-rueda.png" alt="" width="20" height="20">
             Río Cuarto ODS
-          </a>
+            <span class="pildora__estado" aria-hidden="true">En mantenimiento</span>
+          </button>
+          <span class="visualmente-oculto" id="pie-mantenimiento">En mantenimiento</span>
         </div>
       </div>
 
